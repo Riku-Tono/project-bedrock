@@ -2,19 +2,45 @@
 
 English · [日本語](README.ja.md) · Phase IX.5 · 14 December 2026
 
-How much of a Feynman integral can we recover from the periods of a modular form? BEDROCK studies the equal-mass, four-loop *banana* integral in two spacetime dimensions. At $t=p^2/m_{\mathrm{mass}}^2=-7$, the physical boundary conditions lead to a conjecture linking two Mahler measures to a modular $L$-function.
+A calculation from particle physics and a calculation from number theory both give $8.66669639763812\ldots$. Do they agree exactly? Project BEDROCK investigates this question using a Feynman integral, a modular form, and a set of reproducible numerical checks.
 
 $$
 \boxed{7m(P)-5m(Q)\ \overset{?}{=}\ 12L'(f_{14},0)}
 $$
 
-**The conjecture is open.** In the [Phase V calculations](md/STATUS.md#measures), both sides begin with $8.66669639763812\ldots$. Is the factor *exactly* 12? By Phase IX, the project had reduced this question to whether a single connection coefficient $E$ vanishes.
+**Open conjecture.** The [Phase V calculations](md/STATUS.md#measures) suggest the factor 12. The [Phase IX bounds](md/STATUS.md#phase9) still allow a small nonzero discrepancy.
 
-[Reproduce the checks](#reproduce-the-checks) · [Research notes](#research-notes) · [Verification by Codex, Claude, ChatGPT, and Perplexity](#research-and-verification)
+[Run the checks](#reproduce-the-checks) · [Symbols](#symbols) · [Research notes](#research-notes) · [Recorded workflow](#research-and-verification) · [Citation and license](#citation-and-license)
+
+## Reproduce the checks
+
+From a fresh checkout, run these commands in the repository root with Python 3.13. They use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
+
+~~~sh
+python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
+python -B handoff/bedrock/phase9/modular/enclosure.py
+python -B handoff/bedrock/phase9/checks/ratios.py
+~~~
+
+- **`enclosure.py`** should print `R(1) outward enclosure [-4550, 4551] * 10^(-1045)`. This interval contains zero, so the calculation cannot decide the equality.
+- **`ratios.py`** checks indices 0 through 96. The expected failures are `[0, 1, 2, 3, 4]`. The [inequality under study](#what-remains-open) starts at index 5.
+
+The [Phase IX.5 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) holds the manuscripts, scripts, tables, and saved outputs. If you downloaded just that file, extract it into `handoff/` and run the last two commands from the folder containing `handoff/`. For the full test suites, see the [reproduction guide](md/README.md#reproduce).
+
+## Symbols
+
+| Symbol | Meaning |
+|---|---|
+| $P$ | The five-variable Laurent polynomial from the four-loop calculation. |
+| $Q$ | The three-variable Laurent polynomial whose boundary determines the integration path. |
+| $m(A)$ | The logarithmic Mahler measure, the average of $\log\lvert A\rvert$ over independent, uniformly distributed points on the unit circle. |
+| $\mathcal M$ | The combination $7m(P)-5m(Q)$ on the physics side. |
+| $\mathcal J$ | The modular period $(192/5)L'(f_{14},0)$ on the same path. |
+| $E$ | A connection coefficient that vanishes exactly when $\mathcal M=(5/16)\mathcal J$. |
 
 ## Where the two sides come from
 
-The logarithmic Mahler measure $m(A)$ is the average of $\log\lvert A\rvert$ when we choose each variable independently and uniformly on the unit circle. Here the two Laurent polynomials are
+The physics calculation starts with the equal-mass, four-loop *banana* integral in two spacetime dimensions at $t=p^2/m_{\mathrm{mass}}^2=-7$. The two polynomials are
 
 $$
 \begin{aligned}
@@ -23,11 +49,10 @@ Q &= 9-(1+x+y)(1+x^{-1}+y^{-1})+z.
 \end{aligned}
 $$
 
-**The Feynman integral.** The maximal cut gives periods of the homogeneous differential equation. To recover the full integral, one also needs the inhomogeneous term and the physical boundary conditions. [Phase V](md/STATUS.md#measures) uses these data to express one real coordinate of the solution in a period basis as
+**The Feynman integral.** The maximal cut gives periods of the homogeneous differential equation. The full integral also depends on the inhomogeneous term and the physical boundary conditions. [Phase V](md/STATUS.md#measures) uses these data to compute one real coordinate of the solution in a period basis,
 
 $$
-y_{\mathrm{banana}}(-7)=\frac{16}{\pi}\mathcal M,
-\qquad \mathcal M=7m(P)-5m(Q).
+y_{\mathrm{banana}}(-7)=\frac{16}{\pi}\mathcal M.
 $$
 
 **The modular form.** Averaging over $z$ in $m(Q)$ by Jensen's formula gives $\log\max(1,9-\lvert1+x+y\rvert^2)$. The expression changes at $\lvert1+x+y\rvert^2=8$. [Phase VI](md/STATUS.md#measures) identifies this boundary with an oriented cycle on the modular curve $X_0(14)$ and evaluates the modular period along it as
@@ -49,34 +74,19 @@ E=\mathscr R(1)=4\sqrt{2}\,\pi^2 c_m
 \left(\mathcal M-\frac{5}{16}\mathcal J\right),\qquad c_m<0.
 $$
 
-[Phase IX](md/STATUS.md#phase9) gives the interval
+On the branch obtained by following the real axis from $q=0$, the residue of $G(q)=\mathscr R(q)/(1-q)$ at $q=1$ is $-E$. The conjecture asks whether this singularity is removable. Poles on other branches leave the question open.
+
+The two checks above test a [coefficient criterion](md/NEXT.md). Write $\mathscr R(q)=\sum_{n\ge0}r_n q^n$ and $s_n=\sum_{k=0}^{n}r_k$. Then
 
 $$
-E\in[-4550,4551]\times 10^{-1045}.
+E=0\quad\Longleftrightarrow\quad 0\lt s_n\lt -5r_n\quad\text{for every }n\ge5.
 $$
 
-It contains both zero and nonzero values. An equivalent question is whether $G(q)=\mathscr R(q)/(1-q)$ has a removable singularity at $q=1$. Its residue is $-E$ on the branch obtained by following the real axis from $q=0$. The poles found on other branches leave [this question](md/NEXT.md) open.
-
-## Reproduce the checks
-
-The [Phase IX.5 archive](zip/BEDROCK-PhaseIX.5-Handoff.zip) contains the manuscripts, Python scripts, numerical tables, and saved outputs. From the repository root, use Python 3.13 and a fresh `handoff` directory. These two checks use only the standard library. Keep assertions enabled by leaving `PYTHONOPTIMIZE` unset and omitting `-O` and `-OO`.
-
-~~~sh
-python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
-python -B handoff/bedrock/phase9/checks/ratios.py
-python -B handoff/bedrock/phase9/modular/enclosure.py
-~~~
-
-Write $\mathscr R(q)=\sum_{n\ge0}r_n q^n$ and let $s_n=\sum_{k=0}^{n}r_k$. The [Phase IX criterion](md/NEXT.md) says that $E=0$ exactly when $0\lt s_n\lt -5r_n$ for every $n\ge5$.
-
-- **`ratios.py`** checks this inequality directly for $0\le n\le96$. The expected failures are `[0, 1, 2, 3, 4]`, all outside the range of the criterion.
-- **`enclosure.py`** computes the interval for $E$ without using a modular $L$-value as input. Look for `R(1) outward enclosure [-4550, 4551] * 10^(-1045)`.
-
-Combining the interval with the analytic bounds in `handoff/bedrock/phase9/cone.md` establishes the inequality for $5\le n\le10000$. The infinite range remains open.
+[Phase IX](md/STATUS.md#phase9) gives $E\in[-4550,4551]\times10^{-1045}$. Combining that interval with the analytic bounds in `handoff/bedrock/phase9/cone.md` establishes the inequality for $5\le n\le10000$. The infinite range remains open.
 
 ## Research notes
 
-The detailed notes are in Japanese. The copies in `md/` are readable on GitHub. Follow links to individual manuscripts and scripts from `handoff/bedrock/README.md` after extraction. The public archive omits the conversation logs mentioned in the notes.
+The Japanese notes in `md/` are readable on GitHub. Paths to individual manuscripts and scripts in those notes are relative to `handoff/bedrock/` after extraction. The original README inside the ZIP lists conversation logs among the contents. Those logs are absent from the public archive.
 
 | Question | Where to start |
 |---|---|
@@ -84,18 +94,23 @@ The detailed notes are in Japanese. The copies in `md/` are readable on GitHub. 
 | Which claims have derivations, numerical checks, or internal reviews? | [Claim status](md/STATUS.md) |
 | Which branches, signs, and normalizations are used? | [Notation](md/NOTATION.md) |
 | Which approaches have been ruled out, and under what assumptions? | [Obstructions](md/OBSTRUCTIONS.md) |
-| How do I run the full suites for Phases VI–IX? | [Reproduction guide](md/README.md#reproduce) |
 | What is the starting point for Phase X? | [Open problem and proposed approaches](md/NEXT.md) |
 
 ## Research and verification
 
-The project lead posed the original question and directed the investigation. **Codex, Claude, ChatGPT, and Perplexity** contributed to the research and verification process.
+The following table summarizes the project's [recorded workflow](md/README.md#history) for research and verification with **Codex, Claude, ChatGPT, and Perplexity**. The project lead set the questions and directed the investigation.
 
-| AI system | Contribution |
+| AI system | Role recorded by the project |
 |---|---|
 | **Codex** | Recomputed periods, proposed candidate identities, and developed analytic arguments and verification scripts from Phase V onward. |
 | **Claude** | Investigated the theory, performed independent calculations, reviewed selected derivations, and explored arithmetic and motivic approaches. |
-| **ChatGPT** | Organized the research questions, proposed ways to divide the work, and suggested tests for counterexamples. |
-| **Perplexity** | Surveyed prior work and investigated which results had been published or verified at the outset. |
+| **ChatGPT** | Organized research questions, suggested how to divide the work, and proposed tests for counterexamples. |
+| **Perplexity** | Surveyed prior work and checked the publication and verification status of earlier results. |
 
-These were internal checks. The [review record](md/STATUS.md) distinguishes draft arguments from numerical evidence. The project makes no claim of external peer review or formal verification.
+Readers can rerun the published code and compare the saved outputs. The public files alone cannot independently establish every tool's role. The [review record](md/STATUS.md) documents internal checks. The project makes no claim of external peer review or formal verification.
+
+## Citation and license
+
+> Riku Tono (2026). *Project BEDROCK*, Phase IX.5. Research notes and verification code. [GitHub archive at revision `b0a87bb`](https://github.com/Riku-Tono/project-bedrock/blob/b0a87bbd7f000c53e79418aaba4d7c2c63d681cf/zip/BEDROCK-PhaseIX.5-Handoff.zip).
+
+[MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono

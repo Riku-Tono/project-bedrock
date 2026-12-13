@@ -2,6 +2,8 @@
 
 [研究案内](README.md) ｜ [主張の判定](STATUS.md) ｜ [手法の限界](OBSTRUCTIONS.md) ｜ [第十次の出発点](NEXT.md)
 
+> **原稿と検算コードの開き方**　[公開 ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) を `handoff/` に展開してください。本文中の資料のパスは `handoff/bedrock/` が起点です。たとえば `phase9/cone.md` は `handoff/bedrock/phase9/cone.md` にあります。 [展開と検算の手順](README.md#reproduce)
+
 第九次から読むときは、[§4 実区間](#interval) → [§5 接続行列式](#connection) → [§6 補助級数](#series) → [§7 周回](#loops) の順に参照する。[§8 同名記号の早見表](#symbols) も用意した。以下の添字 $\mathrm{kin},\mathrm{CY},\mathrm{per},\mathrm{F}$ と $\tilde x,\tilde y,\tilde z$ は同名の変数を区別するための本表の表記。等号に疑問符を付けた箇所は未解決である。
 
 | どの変数を動かすか | 経路と端点 | 何を評価するか |
@@ -15,9 +17,9 @@
 
 ## 1　I–III の周期と物理解
 
-**I のサンライズ。** [第一次 §2.1](BEDROCK_Claude_report.md) と [第二次 §8 の訂正](BEDROCK_PhaseII_BANANA_report.md) を併読する。等質量二ループの $u=p^2/m^2>9$ では、Feynman パラメータの四次判別式 $D$ の根を $r_0<r_1<r_2<r_3$ とする。正の平方根で $A=2\int_{r_1}^{r_2}dx/\sqrt D$、$B=2\int_{r_0}^{r_1}dx/\sqrt{|D|}$。報告の規格化は $\Im I=\pi A$。実周期 $A$、虚周期 $iB$ に対応する Fourier 変数は $e^{-2\pi B/A}$。後の四ループの基底や A・B の課題名とは独立である。
+**I のサンライズ。** 第一次 §2.1（`BEDROCK_Claude_report.md`）と第二次 §8 の訂正（`BEDROCK_PhaseII_BANANA_report.md`）を併読する。等質量二ループの $u=p^2/m^2>9$ では、Feynman パラメータの四次判別式 $D$ の根を $r_0<r_1<r_2<r_3$ とする。正の平方根で $A=2\int_{r_1}^{r_2}dx/\sqrt D$、$B=2\int_{r_0}^{r_1}dx/\sqrt{|D|}$。報告の規格化は $\Im I=\pi A$。実周期 $A$、虚周期 $iB$ に対応する Fourier 変数は $e^{-2\pi B/A}$。後の四ループの基底や A・B の課題名とは独立である。
 
-**II 以降のバナナ。** [第二次 §§1–3](BEDROCK_PhaseII_BANANA_report.md) と [Frobenius 基底 §§1–4](x_research/primitive.md) に従う。時空二次元、等質量四ループで $t_{\rm kin}=u=p^2/m^2,\ z_{\rm CY}=\phi=1/t_{\rm kin},\ s_{\rm XW}=-t_{\rm kin}$。ループごとに $d^2k/\pi$ を使い、$d^2k/(2\pi)^2$ の場合は $I_{\rm phys}=I/(4\pi)^4$。$t=t_{\rm kin}<0$ では
+**II 以降のバナナ。** 第二次 §§1–3（`BEDROCK_PhaseII_BANANA_report.md`）と Frobenius 基底 §§1–4（`x_research/primitive.md`）に従う。時空二次元、等質量四ループで $t_{\rm kin}=u=p^2/m^2,\ z_{\rm CY}=\phi=1/t_{\rm kin},\ s_{\rm XW}=-t_{\rm kin}$。ループごとに $d^2k/\pi$ を使い、$d^2k/(2\pi)^2$ の場合は $I_{\rm phys}=I/(4\pi)^4$。$t=t_{\rm kin}<0$ では
 
 $$
 I(t)=16\int_0^\infty v J_0(\sqrt{-t}\,v)K_0(v)^5\,dv,\qquad
@@ -34,7 +36,7 @@ R&=-28z+544z^2-900z^3,\qquad V=-5z+285z^2-900z^3 .
 \end{aligned}
 $$
 
-$H=e^{\epsilon\ell}\sum_{n\ge0}c_n(\epsilon)z^n$ は $c_0=1,\ L_{34}H=\epsilon^4e^{\epsilon\ell}$ で指定する。$\varpi_j=\partial_\epsilon^j H|_0=j!Y_j$。負の実軸では $\ell=\log(-z)$ を使い、**プライムは枝の印**。通常の $\log z$ による基底と区別する。$t+i0$ で閾値 $25$ の上へ続けると $\log(-z)=\log z+i\pi$。共役二点 $z_\pm=33\pm8\sqrt{17}$ では $t=z_\mp$ であり、[同 §4](x_research/primitive.md) の $z_+$ への経路は上半 $z$ 平面を通る。
+$H=e^{\epsilon\ell}\sum_{n\ge0}c_n(\epsilon)z^n$ は $c_0=1,\ L_{34}H=\epsilon^4e^{\epsilon\ell}$ で指定する。$\varpi_j=\partial_\epsilon^j H|_0=j!Y_j$。負の実軸では $\ell=\log(-z)$ を使い、**プライムは枝の印**。通常の $\log z$ による基底と区別する。$t+i0$ で閾値 $25$ の上へ続けると $\log(-z)=\log z+i\pi$。共役二点 $z_\pm=33\pm8\sqrt{17}$ では $t=z_\mp$ であり、同 §4（`x_research/primitive.md`）の $z_+$ への経路は上半 $z$ 平面を通る。
 
 $$
 h=2\pi i,\quad
@@ -46,7 +48,7 @@ $$
 
 値と三階までの導関数で $r'$ を決める。境界条件は $z\to0^-$ で $G_{\rm phys}=-5\ell^4+80\zeta(3)\ell+o(1)$。有限部分 $P_j=\operatorname{FP}\int_0^{-1/7}\varpi'_j(z)\,dz/z$ は $z^0\ell^k$ の原始関数を $\ell^{k+1}/(k+1)$ とし定数を足さない。$r'$ に残る積分定数ベクトルは $(0,160i\zeta(3)/\pi^3,0,0)^{\mathsf T}$。
 
-[II §3.2](BEDROCK_PhaseII_BANANA_report.md) の $tI/\pi^4=xp_r+(q+iy)p_i$ では、$q$ は切断に関する有理係数で $t=-7$ では零。[$t=-7$ の周期比（V §3）](BEDROCK_PhaseV_report.md) は $p_r=b'_0,\ p_i=b'_1$（純虚数）、$\mu_{\rm per}=b'_2/b'_0=-1/6,\ \lambda_{\rm per}=b'_3/b'_1=-1/5$。III の $P_i$ は虚周期の絶対値。比は端点の値に適用し、微分した周期には代入しない。
+II §3.2（`BEDROCK_PhaseII_BANANA_report.md`）の $tI/\pi^4=xp_r+(q+iy)p_i$ では、$q$ は切断に関する有理係数で $t=-7$ では零。$t=-7$ の周期比（V §3）（`BEDROCK_PhaseV_report.md`）は $p_r=b'_0,\ p_i=b'_1$（純虚数）、$\mu_{\rm per}=b'_2/b'_0=-1/6,\ \lambda_{\rm per}=b'_3/b'_1=-1/5$。III の $P_i$ は虚周期の絶対値。比は端点の値に適用し、微分した周期には代入しない。
 
 $$
 \begin{aligned}
@@ -59,14 +61,14 @@ $$
 
 | 課題 | A の意味 | B の意味 |
 |---|---|---|
-| [III §§0–4](BEDROCK_PhaseIII_report.md) | $x(-7)=X_{\rm CY}$ | $X_{\rm CY}\overset?=-(1416+5H_{14})/42$ |
-| [IV §§3–4](BEDROCK_PhaseIV_report.md)、[V §§1–3](BEDROCK_PhaseV_report.md) | $y_{\rm banana}(-7)=Y_{\rm CY}$ | $Y_{\rm CY}\overset?=Y_{14}=14112L(f_{14},4)/\pi^5$ |
+| III §§0–4（`BEDROCK_PhaseIII_report.md`） | $x(-7)=X_{\rm CY}$ | $X_{\rm CY}\overset?=-(1416+5H_{14})/42$ |
+| IV §§3–4（`BEDROCK_PhaseIV_report.md`）、V §§1–3（`BEDROCK_PhaseV_report.md`） | $y_{\rm banana}(-7)=Y_{\rm CY}$ | $Y_{\rm CY}\overset?=Y_{14}=14112L(f_{14},4)/\pi^5$ |
 
-III の [実積分 $H_{14}$](x_research/formulas.md) は虚軸を $i/\sqrt{14}$ で折り返し、有限項 $2700/7$ を含む。[複素積分 $W=\sum C_{de}V_{de}$](x_research/rational.md) は $3/14+iv$ 上に取る。IV の M1 は [虚軸の一次モーメント $D_1$](y_research/D1.md) と [複素経路の $\Im W$](y_research/ImW.md) に関する保型側の主張である。
+III の実積分 $H_{14}$（`x_research/formulas.md`）は虚軸を $i/\sqrt{14}$ で折り返し、有限項 $2700/7$ を含む。複素積分 $W=\sum C_{de}V_{de}$（`x_research/rational.md`）は $3/14+iv$ 上に取る。IV の M1 は虚軸の一次モーメント $D_1$（`y_research/D1.md`）と複素経路の $\Im W$（`y_research/ImW.md`）に関する保型側の主張である。
 
 ## 2　IV–V の物理側と算術側の座標
 
-$m(A)=\int_{[0,1]^k}\log|A(e^{2\pi i\theta_1},\ldots,e^{2\pi i\theta_k})|\,d^k\theta$ とする。$\tilde x,\tilde y,\tilde z$ は原稿の $x,y,z$ を表す独立な単位複素数。$S_j=|\sum_{i=1}^j x_i|^2$ は独立一様な単位歩の和の**二乗長**である。[V §§1–2](BEDROCK_PhaseV_report.md) では
+$m(A)=\int_{[0,1]^k}\log|A(e^{2\pi i\theta_1},\ldots,e^{2\pi i\theta_k})|\,d^k\theta$ とする。$\tilde x,\tilde y,\tilde z$ は原稿の $x,y,z$ を表す独立な単位複素数。$S_j=|\sum_{i=1}^j x_i|^2$ は独立一様な単位歩の和の**二乗長**である。V §§1–2（`BEDROCK_PhaseV_report.md`）では
 
 $$
 \begin{aligned}
@@ -81,7 +83,7 @@ $$
 
 同時回転で $x_5=1$ としてよい。IV §4.2 の $m_7=-P_0=m(P)$。同節の $\mathcal J$ は Bessel 積分で、V の $J_*=\sqrt7\,\mathcal J_{\rm IV}$。VI 以降の $\mathcal J$ は §3 で定義する閉路の値である。
 
-**固定直線。** [V の二つの符号 §§1–2](phase5/split.md) で $M$ は第五の質量二乗、$P_{\rm kin}=8-M=-t_{\rm kin}$。同稿 §2 で引用先に合わせた $t=-1/P_{\rm kin}$ は $z_{\rm CY}$ に当たる。$S=S_4$ とし、
+**固定直線。** V の二つの符号 §§1–2（`phase5/split.md`）で $M$ は第五の質量二乗、$P_{\rm kin}=8-M=-t_{\rm kin}$。同稿 §2 で引用先に合わせた $t=-1/P_{\rm kin}$ は $z_{\rm CY}$ に当たる。$S=S_4$ とし、
 
 $$
 \begin{aligned}
@@ -91,13 +93,13 @@ F_\pm(M)&=\log8+\mathbb E[(1\pm8/S)h_M(S)],\qquad C_\pm=F_\pm(0).
 \end{aligned}
 $$
 
-$0\le M<8$ で根は正、$S=0$ は連続極限。[三歩への変換](phase5/modular/three_step.md) により $F_-(1)=m(Q),\ F_+(1)=2m(P)-m(Q)$。$2\mathcal M=7F_+(1)-3F_-(1)$。$M\partial_M$ で微分して戻すときは $C_\pm$ が必要になる。
+$0\le M<8$ で根は正、$S=0$ は連続極限。三歩への変換（`phase5/modular/three_step.md`）により $F_-(1)=m(Q),\ F_+(1)=2m(P)-m(Q)$。$2\mathcal M=7F_+(1)-3F_-(1)$。$M\partial_M$ で微分して戻すときは $C_\pm$ が必要になる。
 
-**算術側。** [IV §4.3](BEDROCK_PhaseIV_report.md) と [VIII 算術側 §2](phase8_claude/pairing.md) の $\nu=\Im r'$ では $m(P)=-\pi\nu_3/160,\ m(Q)=-\pi(2\nu_1+\nu_3)/160$。$U_h$ の虚部側の方向 $(0,1,0,-2)$ を $2\nu_1+\nu_3$ が消し、$E_h$ 側の $(0,1/5,0,1)$ には $7/5$ を返す。$y_E=(5/7)(2\nu_1+\nu_3)$。$E_h$ は周期の部分空間、IX の $E$ は一つの数である。座標計算をサイクルの主張として読む際の有理基底・交叉形式の仮定は [VIII 算術側 §7](phase8_claude/README.md) 参照。
+**算術側。** IV §4.3（`BEDROCK_PhaseIV_report.md`）と VIII 算術側 §2（`phase8_claude/pairing.md`）の $\nu=\Im r'$ では $m(P)=-\pi\nu_3/160,\ m(Q)=-\pi(2\nu_1+\nu_3)/160$。$U_h$ の虚部側の方向 $(0,1,0,-2)$ を $2\nu_1+\nu_3$ が消し、$E_h$ 側の $(0,1/5,0,1)$ には $7/5$ を返す。$y_E=(5/7)(2\nu_1+\nu_3)$。$E_h$ は周期の部分空間、IX の $E$ は一つの数である。座標計算をサイクルの主張として読む際の有理基底・交叉形式の仮定は VIII 算術側 §7（`phase8_claude/README.md`）参照。
 
 ## 3　VI の閉路、対数の枝、保型側の規格化
 
-$q_{\rm F}=e^{2\pi i\tau},\ \eta_d=\eta(d\tau)$。$g=f_2=\eta_1\eta_2\eta_7\eta_{14}$ は重さ 2 の 14.2.a.a、$f_{14}$ は重さ 4 の 14.4.a.a。いずれも $a_1=1$、$L(f,s)=\sum a_n n^{-s}$ の解析接続を用い、$L'$ は $s$ 微分。[VI の座標](phase6/boundary.md) と [向き §§1–3](phase6/path_comparison.md) は
+$q_{\rm F}=e^{2\pi i\tau},\ \eta_d=\eta(d\tau)$。$g=f_2=\eta_1\eta_2\eta_7\eta_{14}$ は重さ 2 の 14.2.a.a、$f_{14}$ は重さ 4 の 14.4.a.a。いずれも $a_1=1$、$L(f,s)=\sum a_n n^{-s}$ の解析接続を用い、$L'$ は $s$ 微分。VI の座標（`phase6/boundary.md`）と向き §§1–3（`phase6/path_comparison.md`）は
 
 $$
 \begin{aligned}
@@ -112,14 +114,14 @@ $$
 
 $d\arg\tilde x\wedge d\arg\tilde y$ の境界向きに $s$ を増やし、$\ell=\operatorname{arsinh}1$ として長さ $4\ell$ で一周する。VI の $\tau(t)$ の $t$ をここでは $s$ とした。この向きで $\omega<0$。$W_2$ は半周移動、$W_7$ は向きの反転。$r$ 区間を四度通る。正の虚軸 $0\to i\infty$ はカスプ間の開いた経路である。
 
-[閉測地線 §§2–4](phase6/periods/axis.md) の $u=(\eta_7\eta_{14}/(\eta_1\eta_2))^4$ と、無限積の正則対数から構成した $L_w,L_v,L_u$ について、円上では
+閉測地線 §§2–4（`phase6/periods/axis.md`）の $u=(\eta_7\eta_{14}/(\eta_1\eta_2))^4$ と、無限積の正則対数から構成した $L_w,L_v,L_u$ について、円上では
 
 $$
 L_w=i\operatorname{Arg}w,\qquad \pi/2<\Im L_v<3\pi/2,\qquad
 L_u=\log u+2\pi i,\quad u>0.
 $$
 
-$L_v$ を途中で主値に戻さない。$H(\tau)=14\tau^2-8\tau+1$、$B_w=L_w/4,\ B_u=(L_u+2\log7-2\pi i)/4$。$d=(1,2,7,14)$ の順に $\alpha_w=(1,-1,-1,1),\ \alpha_u=(-1,-1,1,1)$ とし、$G_j=\sum_{d\mid14}\alpha_{j,d}d^2E_4(d\tau)$ で $E_4$ の定数項は 1。[VI の測地線 §1](phase6/geodesic.md) と [Mellin 規格化](phase6/modular_kernel.md) では
+$L_v$ を途中で主値に戻さない。$H(\tau)=14\tau^2-8\tau+1$、$B_w=L_w/4,\ B_u=(L_u+2\log7-2\pi i)/4$。$d=(1,2,7,14)$ の順に $\alpha_w=(1,-1,-1,1),\ \alpha_u=(-1,-1,1,1)$ とし、$G_j=\sum_{d\mid14}\alpha_{j,d}d^2E_4(d\tau)$ で $E_4$ の定数項は 1。VI の測地線 §1（`phase6/geodesic.md`）と Mellin 規格化（`phase6/modular_kernel.md`）では
 
 $$
 \begin{aligned}
@@ -135,7 +137,7 @@ $$
 
 ## 4　VI–VIII の共通実区間
 
-[VI の射影 §§2–4](phase6/weight_projection.md) では三歩の二乗長 $s$ ごとに $a_s=s-1-2\sqrt s,\ b_s=s-1+2\sqrt s,\ c_s=\min(2,b_s),\ d_s=\max(2,b_s)$ とし、$r_s(z)=a_s+(c_s-a_s)z,\ W_s=\sqrt{(r_s+2)(d_s-r_s)}$ に移す。境界 $s=8$ では
+VI の射影 §§2–4（`phase6/weight_projection.md`）では三歩の二乗長 $s$ ごとに $a_s=s-1-2\sqrt s,\ b_s=s-1+2\sqrt s,\ c_s=\min(2,b_s),\ d_s=\max(2,b_s)$ とし、$r_s(z)=a_s+(c_s-a_s)z,\ W_s=\sqrt{(r_s+2)(d_s-r_s)}$ に移す。境界 $s=8$ では
 
 $$
 \begin{aligned}
@@ -155,16 +157,16 @@ d\nu=\frac{dz}{\pi\sqrt{z(1-z)}}\quad(0<z<1),\qquad
 d\mu=\frac{2t(x)\,dx}{\pi\sqrt D}\quad(0<x<\lambda).
 $$
 
-**物理核。** VI の $B_M(z)$ は $z=0$ に対数を持つ。[VII の正則代表 §§1–2](phase7/regular.md) は平均を保って次の $H_M$ を使う。
+**物理核。** VI の $B_M(z)$ は $z=0$ に対数を持つ。VII の正則代表 §§1–2（`phase7/regular.md`）は平均を保って次の $H_M$ を使う。
 
 $$
 H_M(z)=2\log8+
 \mathbb E\left[(1+20/S)\log\frac{(S+8)^2-4zS}{64}\right],\qquad S=S_4 .
 $$
 
-実対数から $|z|<8$ の枝を選ぶ。[VIII のカスプ §1](phase8/domb/cusp.md) の重み $1+b/S$ の核では $H_M=2H_{20}$、$C_\pm=H_{\pm8}(0)$。$H_M$ の $M$ はこの節では物理側の印。[VII の反転円 §§1–2](phase7/domb/arc.md) では $z$ を $u=4(1-\cos\theta)$ と書き、$X=8e^{i\theta}$ が $8$ から $6+2i\sqrt7$ まで上側の弧を進む。反転 $64/X$ は共役な下側の弧を与える。
+実対数から $|z|<8$ の枝を選ぶ。VIII のカスプ §1（`phase8/domb/cusp.md`）の重み $1+b/S$ の核では $H_M=2H_{20}$、$C_\pm=H_{\pm8}(0)$。$H_M$ の $M$ はこの節では物理側の印。VII の反転円 §§1–2（`phase7/domb/arc.md`）では $z$ を $u=4(1-\cos\theta)$ と書き、$X=8e^{i\theta}$ が $8$ から $6+2i\sqrt7$ まで上側の弧を進む。反転 $64/X$ は共役な下側の弧を与える。
 
-**保型核。** [VII の外部経路 §§3–4](phase7/pf14/pf14.md) で関数 $W,U$ と呼ばれる二つを、[VIII の系 §2](phase8/system.md) に合わせ $W_0,U_0$ と書く。$a=w^{-1}-w,\ b=v^{-1}-8v$ とし、
+**保型核。** VII の外部経路 §§3–4（`phase7/pf14/pf14.md`）で関数 $W,U$ と呼ばれる二つを、VIII の系 §2（`phase8/system.md`）に合わせ $W_0,U_0$ と書く。$a=w^{-1}-w,\ b=v^{-1}-8v$ とし、
 
 $$
 \begin{aligned}
@@ -181,7 +183,7 @@ $$
 
 端点は解析極限で $W_0(0)=1/2,\ U_0(0)=1/14$。$U_0$ の外部積分は $-\infty\to-2$ と $\beta\to+\infty$ の向きで、係数は順に $1,-2$。この節の $J_*$ は V の Bessel 定数と区別する。
 
-**二つの測度での対応。** [VII の接続 §1](phase7/connection.md) で
+**二つの測度での対応。** VII の接続 §1（`phase7/connection.md`）で
 
 $$
 \begin{aligned}
@@ -192,13 +194,13 @@ F_J(x)&=K(2-x),\\
 \end{aligned}
 $$
 
-$d\nu$ は確率測度、$d\mu$ の規格化は $\int N\,d\mu=4$。VI の [係数判定 §3](phase6/factor12.md) の $D(z)$ はここでの $J_*(z)$。VII の [三辺平均 §1](phase7/trace.md) は $r_i$ を三辺に対応する三つの値とし、$p=\sum_{i<j}r_ir_j\in[33/4,32\sqrt2-37]$ に移して $\Phi=WH_M-\tfrac58tK$ の三枝の平均を $\Psi(p)$ と書く。
+$d\nu$ は確率測度、$d\mu$ の規格化は $\int N\,d\mu=4$。VI の係数判定 §3（`phase6/factor12.md`）の $D(z)$ はここでの $J_*(z)$。VII の三辺平均 §1（`phase7/trace.md`）は $r_i$ を三辺に対応する三つの値とし、$p=\sum_{i<j}r_ir_j\in[33/4,32\sqrt2-37]$ に移して $\Phi=WH_M-\tfrac58tK$ の三枝の平均を $\Psi(p)$ と書く。
 
 <a id="connection"></a>
 
 ## 5　VII–VIII の微分作用素と接続係数
 
-**同次系。** [物理側と保型側の系 §§1–3](phase8/system.md) を照合する。物理側の $\Delta_H=z(8-z)(9-z)$ に対し $16\Delta_H y_{zz}+8(\Delta_H)_z y_z+(z-7)y=0$。二解 $f,g$ は $f,g/\sqrt z$ が $z=0$ で正則、値 1 となる枝。ここでの $g$ は Heun 解である。$k=\mathbb E(8+S)^{-1},\ l=1/(1536\pi^2k)$ とすると
+**同次系。** 物理側と保型側の系 §§1–3（`phase8/system.md`）を照合する。物理側の $\Delta_H=z(8-z)(9-z)$ に対し $16\Delta_H y_{zz}+8(\Delta_H)_z y_z+(z-7)y=0$。二解 $f,g$ は $f,g/\sqrt z$ が $z=0$ で正則、値 1 となる枝。ここでの $g$ は Heun 解である。$k=\mathbb E(8+S)^{-1},\ l=1/(1536\pi^2k)$ とすると
 
 $$
 \partial_z H_M=-7\sqrt{\frac8{8-z}}(kf^2-lg^2)-\frac{3fg}{4\pi\sqrt{3z}},
@@ -213,7 +215,7 @@ L=D\partial^3+\tfrac32D'\partial^2+(\tfrac12D''+2V)\partial+V',
 \mathcal A P=\sqrt D\,L(\sqrt D\,P).
 $$
 
-$P$ はここでは未知関数。$t$ の正の端点値と傾きは [VIII の CM 値 (1)](phase8/modular/cm.md) にあり、保存量は $D(2tt''-t'^2)+D'tt'+2Vt^2=-2/\pi^2$。[VII の変換 (10)](phase7/pf14/pf14.md) で測地線の原点を $x=0$ へ移し、$s\in[0,\ell]$ とすると
+$P$ はここでは未知関数。$t$ の正の端点値と傾きは VIII の CM 値 (1)（`phase8/modular/cm.md`）にあり、保存量は $D(2tt''-t'^2)+D'tt'+2Vt^2=-2/\pi^2$。VII の変換 (10)（`phase7/pf14/pf14.md`）で測地線の原点を $x=0$ へ移し、$s\in[0,\ell]$ とすると
 
 $$
 h=\pi t/\sqrt2,\quad \dot x=h\sqrt D,\quad
@@ -221,9 +223,9 @@ Z=\frac{\dot x}{h^2}P,\qquad
 (\partial_s^3-\partial_s)Z=h^2\mathcal A P .
 $$
 
-[VIII の随伴 §1](phase8/adjoint.md) の $q=\dot x/h^2$ は変換因子である。同稿 §§2–4 では $dx$ での形式随伴と、端点条件を課した $L^2(dx/\sqrt D)$ での作用素随伴を区別している。
+VIII の随伴 §1（`phase8/adjoint.md`）の $q=\dot x/h^2$ は変換因子である。同稿 §§2–4 では $dx$ での形式随伴と、端点条件を課した $L^2(dx/\sqrt D)$ での作用素随伴を区別している。
 
-**左右の列。** [VII の接続 (1)–(2)](phase7/connection.md) と [VIII の随伴 (2)–(3)](phase8/adjoint.md) では、端 $e=0,\lambda$ ごとにそこで解析的な解を
+**左右の列。** VII の接続 (1)–(2)（`phase7/connection.md`）と VIII の随伴 (2)–(3)（`phase8/adjoint.md`）では、端 $e=0,\lambda$ ごとにそこで解析的な解を
 
 $$
 \mathcal A h_e=0,\quad h_e(e)=1,\qquad
@@ -242,15 +244,15 @@ c_m&=\frac{D'(0)D'(\lambda)}{4D(m_*)^3}<0,\qquad
 \end{aligned}
 $$
 
-$h_e$ は端点で規格化した同次解で、$h=\pi t/\sqrt2$ とは異なる。閉区間の近傍で実解析的な入力 $U$ に対し、$\delta(U)=0$ は $\mathcal AP=U$ が両端で解析的な解を持つ必要十分条件。[VIII の初期定数 (2)–(3)](phase8/constants.md) では、左で解析的かつ右で有限な解の $\sqrt{\lambda-x}$ 係数が $2\delta(U)/(c_m|D'(\lambda)|^{3/2}h(\lambda))$ になる。
+$h_e$ は端点で規格化した同次解で、$h=\pi t/\sqrt2$ とは異なる。閉区間の近傍で実解析的な入力 $U$ に対し、$\delta(U)=0$ は $\mathcal AP=U$ が両端で解析的な解を持つ必要十分条件。VIII の初期定数 (2)–(3)（`phase8/constants.md`）では、左で解析的かつ右で有限な解の $\sqrt{\lambda-x}$ 係数が $2\delta(U)/(c_m|D'(\lambda)|^{3/2}h(\lambda))$ になる。
 
-**原始関数の周回。** [VIII の拡大 §§1, 3, 6](phase8/extension.md) では $\eta=2\arccos\sqrt z,\ d\eta=dx/\sqrt{x(\lambda-x)}=-dz/\sqrt{z(1-z)}$ で、$\omega_M=H_M\,d\eta,\ \omega_J=tK\,dx/\sqrt D$。$x=0\to\lambda$ の周期は $(\pi\mathcal M,\pi\mathcal J/2)$。$z=1,0$ の二反射が元の端点対を使う。原始関数の非存在証明で使う交換子の対は $z=1,8$ である。
+**原始関数の周回。** VIII の拡大 §§1, 3, 6（`phase8/extension.md`）では $\eta=2\arccos\sqrt z,\ d\eta=dx/\sqrt{x(\lambda-x)}=-dz/\sqrt{z(1-z)}$ で、$\omega_M=H_M\,d\eta,\ \omega_J=tK\,dx/\sqrt D$。$x=0\to\lambda$ の周期は $(\pi\mathcal M,\pi\mathcal J/2)$。$z=1,0$ の二反射が元の端点対を使う。原始関数の非存在証明で使う交換子の対は $z=1,8$ である。
 
 <a id="series"></a>
 
 ## 6　VIII–IX の補助級数と残差
 
-ここから $q$ は [VIII の代数係数 §§1–3](phase8/algebraic.md) の補助変数。$q_{\rm F}$ との変換は仮定しない。原点の芽には以下の規格化を使う。
+ここから $q$ は VIII の代数係数 §§1–3（`phase8/algebraic.md`）の補助変数。$q_{\rm F}$ との変換は仮定しない。原点の芽には以下の規格化を使う。
 
 **物理側。** $Z$ は $S=S_4$ と独立で分布 $d\nu$ に従う確率変数。$\rho=4/5,\ A=(320-(S+8)^2+4SZ)/320$ とおく。
 
@@ -277,9 +279,9 @@ d(q)&=\det[J_0(q)h_0,\ J_\lambda(q)h_\lambda,\ V(q)],\qquad d(1)=\delta(K_*).
 \end{aligned}
 $$
 
-$V(q)$ は列ベクトルで、§5 の $V(x)$ は多項式。$w(q)$ は $x$ 微分の外に置く。$w(1)$ を全次数に使うと別の列になる。[IX の連立漸化式 A3–A4](phase9/holonomic.md) は行ごとに $1,q,q^2$ を掛けるため、直接の出力は $\widetilde d=q^3d$。係数を読む際は三項ずらす。
+$V(q)$ は列ベクトルで、§5 の $V(x)$ は多項式。$w(q)$ は $x$ 微分の外に置く。$w(1)$ を全次数に使うと別の列になる。IX の連立漸化式 A3–A4（`phase9/holonomic.md`）は行ごとに $1,q,q^2$ を掛けるため、直接の出力は $\widetilde d=q^3d$。係数を読む際は三項ずらす。
 
-**残差と部分和。** [IX §§1, 4](phase9/README.md) と [特異点 §1](phase9/singularity.md) では
+**残差と部分和。** IX §§1, 4（`phase9/README.md`）と特異点 §1（`phase9/singularity.md`）では
 
 $$
 \begin{aligned}
@@ -298,14 +300,14 @@ $P_2,M_*,d$ はそれぞれ $|q|<4,\ |q|<5/4,\ |q|<2$ で正則。$-6\log7$ の�
 
 ## 7　IX のモノドロミーと添字
 
-[特異点 §§1–3](phase9/singularity.md) の基点は $0<q_*<1$。$\gamma_j$ は **点 $q=j$** へ向かい、反時計回りに小さく一周し、同じ経路を逆に戻る解析接続。途中の特異点を微小に迂回する。積は右端から作用し、$1$ は恒等作用素。$\phi=\arcsin(\sqrt q/2)$ に対し $\gamma_0\phi=-\phi,\ \gamma_4\phi=\pi-\phi$ で、$(\gamma_2-1)M_*=24\pi i$。
+特異点 §§1–3（`phase9/singularity.md`）の基点は $0<q_*<1$。$\gamma_j$ は **点 $q=j$** へ向かい、反時計回りに小さく一周し、同じ経路を逆に戻る解析接続。途中の特異点を微小に迂回する。積は右端から作用し、$1$ は恒等作用素。$\phi=\arcsin(\sqrt q/2)$ に対し $\gamma_0\phi=-\phi,\ \gamma_4\phi=\pi-\phi$ で、$(\gamma_2-1)M_*=24\pi i$。
 
 $$
 (\gamma_2-1)(1+\gamma_0)(\gamma_4-1)G
 =\frac{1728C_R\pi^3i}{1-q}.
 $$
 
-[三次差分 §§1–5](phase9/geometry/monodromy.md) の $\gamma$ は $5/4$ の周回。$\gamma^j$ の **指数 $j$ は周回数**。同稿の $\mathscr S$ は $G$ である。
+三次差分 §§1–5（`phase9/geometry/monodromy.md`）の $\gamma$ は $5/4$ の周回。$\gamma^j$ の **指数 $j$ は周回数**。同稿の $\mathscr S$ は $G$ である。
 
 $$
 (\gamma-1)^3 M_*=60\pi i,\qquad
@@ -314,7 +316,7 @@ $$
 
 帰路の選択は $h=1/(\rho q)-1$ の平面で記す。同稿 §4 は $h=0$ の周回後、根の衝突区間 $[9/64,1/4]$ を下から避けて $h>1/4$ に戻る。上側なら対数係数の符号が変わる。$\gamma^jG$ の対数分岐と非零の極係数の主張はこの経路の $j\ne0$ に限る。
 
-[Fricke 射影 §§1, 4–5](phase9/domb/fricke.md) では混同を避け、原稿の $d=320/q-256$ を $d_{\rm aux}=256h$ と書く。$q=1,5/4$ は順に $d_{\rm aux}=64,0$。$\gamma_\pm$ は $[36,64]$ の上側・下側を通り、いずれも $d_{\rm aux}=0$ を正向きに一周する。正負の添字は経路の区別である。
+Fricke 射影 §§1, 4–5（`phase9/domb/fricke.md`）では混同を避け、原稿の $d=320/q-256$ を $d_{\rm aux}=256h$ と書く。$q=1,5/4$ は順に $d_{\rm aux}=64,0$。$\gamma_\pm$ は $[36,64]$ の上側・下側を通り、いずれも $d_{\rm aux}=0$ を正向きに一周する。正負の添字は経路の区別である。
 
 $$
 \begin{aligned}
@@ -335,16 +337,16 @@ $\Pi$ の射影性は同稿 §5 の三つの芽 $u,v,w$ の張る空間で示さ
 
 | 記号 | 出典ごとの読み分け |
 |---|---|
-| $\theta$ | [III](x_research/primitive.md) は $z_{\rm CY}\partial_{z_{\rm CY}}$、[V](phase5/split.md) は $M\partial_M$、保型展開では $q_{\rm F}\partial_{q_{\rm F}}$、[IX](phase9/holonomic.md) は $q\partial_q$ |
-| $D,D_j$ | I の四次判別式、VI の約数列、VII 以降の $D(x)$ は別。IV の $D_1$ は保型モーメント、[V の反転](phase5/involution/periods.md) の $D_j$ は Bessel 積分、[VI の測地線 (4)](phase6/geodesic.md) の $D_j$ はレベル 196 の形式、[IX A1](phase9/holonomic.md) の $D_j=\mathbb E S_4^j$ は Domb 数 |
-| $\lambda,\mu$ | IV–V の周期比 $\lambda_{\rm per},\mu_{\rm per}$、VII の実区間長 $\lambda$ と測度 $\mu$、[VII のレギュレーター](phase7/regulator/Q.md) の $\lambda=(3+i\sqrt7)/4$ を区別する |
+| $\theta$ | III（`x_research/primitive.md`）は $z_{\rm CY}\partial_{z_{\rm CY}}$、V（`phase5/split.md`）は $M\partial_M$、保型展開では $q_{\rm F}\partial_{q_{\rm F}}$、IX（`phase9/holonomic.md`）は $q\partial_q$ |
+| $D,D_j$ | I の四次判別式、VI の約数列、VII 以降の $D(x)$ は別。IV の $D_1$ は保型モーメント、V の反転（`phase5/involution/periods.md`）の $D_j$ は Bessel 積分、VI の測地線 (4)（`phase6/geodesic.md`）の $D_j$ はレベル 196 の形式、IX A1（`phase9/holonomic.md`）の $D_j=\mathbb E S_4^j$ は Domb 数 |
+| $\lambda,\mu$ | IV–V の周期比 $\lambda_{\rm per},\mu_{\rm per}$、VII の実区間長 $\lambda$ と測度 $\mu$、VII のレギュレーター（`phase7/regulator/Q.md`）の $\lambda=(3+i\sqrt7)/4$ を区別する |
 | $P_2$ | IV の $P_2$ は有限部分の周期。VIII–IX の $P_2(q)$ は逆正弦平方 |
 | $q$ | §1 の有理座標、§3 の Fourier 変数、§5 の変換因子、§6 の補助変数を区別する。§6 で $q=1$ を代入しても、保型形式をカスプで評価することにはならない |
-| $\mathcal J,J_*$ | [VIII 算術側 §3(a)](phase8_claude/bridge.md) 左辺の $\mathcal J$ は IV の Bessel 積分で、V の $J_*/\sqrt7$。同じ式の右辺では VI の閉路の規格化を使う。VII の $J_*(z)$ は共通区間の核 |
-| $C_0$ | [III の実対数基底 §3](x_research/primitive.md) は積分定数ベクトル、[IX の周回 §1](phase9/singularity.md) は負の実数 $4\sqrt2\,c_m$ |
-| $G$ | II–IV は $tI$、[VII](phase7/connection.md) と [VIII](phase8/system.md) では原始関数、[四歩側](phase8/domb/cusp.md) では $G(r)=\mathbb E(r+S)^{-1}$、IX では部分和母関数 |
-| $B_M$ | VI の $B_M(z)$ は積分核、[VIII の $B_M$](phase8/system.md) は物理側の微分行列 |
-| $\delta,d,E$ | VII–IX の $\delta(U)$ は接続行列式。[IX A1](phase9/holonomic.md) の $\delta$ は $d_{\rm aux}$、[三次差分 §4](phase9/geometry/monodromy.md) の $\delta$ は $8h-2$。$d(q)$ は行列式。[VIII の系 §2](phase8/system.md) の $E=x(4-x)$ は IX の残差 $E$ と別 |
-| $r_0,a_n$ | [VIII の代数係数 §1](phase8/algebraic.md) の $r_0=4/5$ は本表の $\rho$。残差の定数項 $r_0=\mathscr R(0)$ は同稿 §3 を参照。[V の $a_n$](phase5/split.md) は $[M^n]A(M)$、IX は $-r_n$ |
-| $b_n,C,E_n$ | IX の [行列式の上界](phase9/modular/bound.md) では $b_n=[q^n]d(q)$、[係数比較](phase9/cone.md) では $b_n=5a_n-s_n$、$C=-C_R>0$、$E_n=s_n-E$ |
-| $Q,Z$ | V の $Q$ は Laurent 多項式。[VIII のカスプ §1](phase8/domb/cusp.md) の $Q$ は $q_{\rm F}\partial_{q_{\rm F}}\log X$、$Z$ はエータ商。[IX の三次差分 §2](phase9/geometry/monodromy.md) は Fourier 変数を $Q$、エータ商を $Z_6$、独立な逆正弦分布の変数を $Z$ と書く |
+| $\mathcal J,J_*$ | VIII 算術側 §3(a)（`phase8_claude/bridge.md`）左辺の $\mathcal J$ は IV の Bessel 積分で、V の $J_*/\sqrt7$。同じ式の右辺では VI の閉路の規格化を使う。VII の $J_*(z)$ は共通区間の核 |
+| $C_0$ | III の実対数基底 §3（`x_research/primitive.md`）は積分定数ベクトル、IX の周回 §1（`phase9/singularity.md`）は負の実数 $4\sqrt2\,c_m$ |
+| $G$ | II–IV は $tI$、VII（`phase7/connection.md`）と VIII（`phase8/system.md`）では原始関数、四歩側（`phase8/domb/cusp.md`）では $G(r)=\mathbb E(r+S)^{-1}$、IX では部分和母関数 |
+| $B_M$ | VI の $B_M(z)$ は積分核、VIII の $B_M$（`phase8/system.md`）は物理側の微分行列 |
+| $\delta,d,E$ | VII–IX の $\delta(U)$ は接続行列式。IX A1（`phase9/holonomic.md`）の $\delta$ は $d_{\rm aux}$、三次差分 §4（`phase9/geometry/monodromy.md`）の $\delta$ は $8h-2$。$d(q)$ は行列式。VIII の系 §2（`phase8/system.md`）の $E=x(4-x)$ は IX の残差 $E$ と別 |
+| $r_0,a_n$ | VIII の代数係数 §1（`phase8/algebraic.md`）の $r_0=4/5$ は本表の $\rho$。残差の定数項 $r_0=\mathscr R(0)$ は同稿 §3 を参照。V の $a_n$（`phase5/split.md`）は $[M^n]A(M)$、IX は $-r_n$ |
+| $b_n,C,E_n$ | IX の行列式の上界（`phase9/modular/bound.md`）では $b_n=[q^n]d(q)$、係数比較（`phase9/cone.md`）では $b_n=5a_n-s_n$、$C=-C_R>0$、$E_n=s_n-E$ |
+| $Q,Z$ | V の $Q$ は Laurent 多項式。VIII のカスプ §1（`phase8/domb/cusp.md`）の $Q$ は $q_{\rm F}\partial_{q_{\rm F}}\log X$、$Z$ はエータ商。IX の三次差分 §2（`phase9/geometry/monodromy.md`）は Fourier 変数を $Q$、エータ商を $Z_6$、独立な逆正弦分布の変数を $Z$ と書く |
