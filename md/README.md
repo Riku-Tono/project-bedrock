@@ -16,7 +16,7 @@
 
 問いは、数論的に特別なファイバーの周期が、物理の境界条件で選んだ完全な積分にどう現れるかである。等質量 2 ループ・サンライズで楕円周期と規格化を調べた後、時空 2 次元の等質量 4 ループ・バナナの Calabi–Yau 周期に移った。最大カットは同次方程式に関わる。完全な積分では非同次項と境界定数が必要になる。
 
-**物理側。** 運動学変数を $t=p^2/m_{\rm mass}^2$、$z_{\rm CY}=1/t$ とする。$t<0$ では $I(t)=16\int_0^\infty vJ_0(\sqrt{-t}\,v)K_0(v)^5\,dv$。$t=-7$ では負の実軸、実対数 $\log(-z_{\rm CY})$ を選ぶ。第四次 §3（`BEDROCK_PhaseIV_report.md`）と第五次の四歩 §3（`phase5/bessel/four_step.md`）は $L_{34}(tI)=-120$ と境界条件を扱う。$tI/\pi^4$ と三階までの導関数を周期基底で展開し、その係数から実座標 $x,y$ を読む。ここで $y$ は積分の虚部ではない。
+**物理側。** 運動学変数を $t=p^2/m_{\rm mass}^2$、 $z_{\rm CY}=1/t$ とする。 $t<0$ では $I(t)=16\int_0^\infty vJ_0(\sqrt{-t}\,v)K_0(v)^5\,dv$。 $t=-7$ では負の実軸、実対数 $\log(-z_{\rm CY})$ を選ぶ。第四次 §3（`BEDROCK_PhaseIV_report.md`）と第五次の四歩 §3（`phase5/bessel/four_step.md`）は $L_{34}(tI)=-120$ と境界条件を扱う。 $tI/\pi^4$ と三階までの導関数を周期基底で展開し、その係数から実座標 $x,y$ を読む。ここで $y$ は積分の虚部ではない。
 
 $d$ 変数 Laurent 多項式 $A$ の対数 Mahler 測度を
 $m(A)=\int_{[0,1]^d}\log\lvert A(e^{2\pi i u_1},\ldots,e^{2\pi i u_d})\rvert\,d^du$
@@ -31,16 +31,16 @@ Q&=9-(1+x+y)(1+x^{-1}+y^{-1})+z
 \end{aligned}
 $$
 
-各変数は独立な単位複素数。$P$ では $x_5=1$ に固定できる。$S_j$ を独立一様な平面単位歩 $j$ 個の和の二乗長とすると、$m(P)=\mathbb E\log(7+S_5)$、$m(Q)=\mathbb E\log\max(1,9-S_3)$。後者の切替点 $S_3=8$ が比較する閉路を選ぶ。
+各変数は独立な単位複素数。 $P$ では $x_5=1$ に固定できる。 $S_j$ を独立一様な平面単位歩 $j$ 個の和の二乗長とすると、 $m(P)=\mathbb E\log(7+S_5)$、 $m(Q)=\mathbb E\log\max(1,9-S_3)$。後者の切替点 $S_3=8$ が比較する閉路を選ぶ。
 
 第五次の報告、式 (1)–(5)（`BEDROCK_PhaseV_report.md`）の二つの成果は依存関係が異なる。
 
 | 主張 | 何を使うか |
 |---|---|
-| A　$y_{\rm banana}(-7)=Y_{\rm CY}$ | 上記の物理解と端点の周期比 $-1/5,-1/6$（`phase5/involution/periods.md`）。奇数次には対数モーメントによる別証明（`phase5/log_period.md`）がある |
-| $Y_{\rm CY}=16\mathcal M/\pi$ | 四歩の共通対数（`phase5/bessel/four_step.md`）と三歩への変換（`phase5/modular/three_step.md`）から $m(Q)=m(P)-4J_*/\pi^2$ を用いて Bessel 積分 $J_*$ を消す。この還元は A と独立 |
+| A $y_{\rm banana}(-7)=Y_{\rm CY}$ | 上記の物理解と端点の周期比 $-1/5,-1/6$（`phase5/involution/periods.md`）。奇数次には対数モーメントによる別証明（`phase5/log_period.md`）がある |
+| $Y_{\rm CY}=16\mathcal M/\pi$ | 四歩の共通対数（`phase5/bessel/four_step.md`）と三歩への変換（`phase5/modular/three_step.md`）から $m(Q)=m(P)-4J_{\ast}/\pi^2$ を用いて Bessel 積分 $J_{\ast}$ を消す。この還元は A と独立 |
 
-**保型側。** $f_{14}$ をレベル 14・重さ 4 の正規化新形式 `14.4.a.a`、$g=f_2$ を重さ 2 の `14.2.a.a` とする。いずれも $a_1=1$。$L(f,s)$ は $\sum a_n n^{-s}$ の解析接続、$L'$ は $s$ 微分である。保型側の補題 M1（`y_research/README.md`）では $Y_{14}=14112L(f_{14},4)/\pi^5$ と定義する。**本命 B は $Y_{\rm CY}\overset{?}{=}Y_{14}$**。関数等式から $L'(f_{14},0)=147L(f_{14},4)/(2\pi^4)$ なので、この B が冒頭の倍率 12 の問題になる。
+**保型側。** $f_{14}$ をレベル 14・重さ 4 の正規化新形式 `14.4.a.a`、 $g=f_2$ を重さ 2 の `14.2.a.a` とする。いずれも $a_1=1$。 $L(f,s)$ は $\sum a_n n^{-s}$ の解析接続、 $L'$ は $s$ 微分である。保型側の補題 M1（`y_research/README.md`）では $Y_{14}=14112L(f_{14},4)/\pi^5$ と定義する。**本命 B は $Y_{\rm CY}\overset{?}{=}Y_{14}$**。関数等式から $L'(f_{14},0)=147L(f_{14},4)/(2\pi^4)$ なので、この B が冒頭の倍率 12 の問題になる。
 
 第六次の経路比較（`phase6/path_comparison.md`）は $X_0(14)$ 上で $\mathcal C=\partial\{\lvert1+x+y\rvert^2\le8\}$ を境界の向きに一周する。対応する上半平面の円、無限積からの対数の枝は閉測地線の原稿（`phase6/periods/axis.md`）を参照。非臨界値の計算（`phase6/geodesic.md`）はレベル 7 の寄与を $2:1$ で消し、カスプの補正を残す。
 
@@ -49,17 +49,17 @@ $$
 =\frac{192}{5}L'(f_{14},0).
 $$
 
-この評価に $\mathcal M$ の候補値を使わない。同じ閉路に移した二つの核（`phase6/weight_projection.md`）で残るのは、$\mathcal M\overset{?}{=}(5/16)\mathcal J$。$5/16$ が証明されて初めて $(5/16)(192/5)=12$ が使える。巻き数は 1 である。
+この評価に $\mathcal M$ の候補値を使わない。同じ閉路に移した二つの核（`phase6/weight_projection.md`）で残るのは、 $\mathcal M\overset{?}{=}(5/16)\mathcal J$。 $5/16$ が証明されて初めて $(5/16)(192/5)=12$ が使える。巻き数は 1 である。
 
 ### どこに未決定の定数があるか
 
 | 順 | 原稿 | 次の段階に渡すもの |
 |---|---|---|
-| 1 | VII 正則化（`phase7/regular.md`）<br>三階方程式（`phase7/pf14/pf14.md`） | 特異な全微分を除き、$x\in[0,\lambda]$、$\lambda=4\sqrt2-5$ で $\int F_M\,d\mu=\mathcal M,\ \int F_J\,d\mu=\mathcal J$ |
-| 2 | VII 接続 (1)–(4)（`phase7/connection.md`） | $\mathcal AP=U$ の両端の解析解を中点 $m_*=\lambda/2$ で接続。値・一階・二階微分の列で $\delta(U)$ を作る。全微分と対称操作を除いても一つの項が残る |
-| 3 | VIII 随伴 (2)–(3)（`phase8/adjoint.md`）<br>初期定数（`phase8/constants.md`） | $D=x(4-x)(7-10x-x^2)$、$c_m=D'(0)D'(\lambda)/(4D(m_*)^3)<0$。$\delta(U)=c_m\pi^2\int U\,d\mu/(2\sqrt2)$ |
-| 4 | VIII 代数係数 §§1–3（`phase8/algebraic.md`） | 補助変数 $q$ と $\mathscr R=4\sqrt2c_m P_2M_*-5d$。両端を中点へ運ぶ $q=1$ で $\log7$ の補正が消える。候補倍率は式に含まれるが、初期周期や $L$ 値は入力しない |
-| 5 | IX 連立漸化式（`phase9/holonomic.md`）<br>劣勢解（`phase9/minimal.md`）<br>特異点（`phase9/singularity.md`） | 228 成分に部分和を加える。$G=\mathscr R/(1-q)$ の元の実枝での通常の留数は $-E$。他の枝の極や対数はこの値を決めない |
+| 1 | VII 正則化（`phase7/regular.md`）<br>三階方程式（`phase7/pf14/pf14.md`） | 特異な全微分を除き、 $x\in[0,\lambda]$、 $\lambda=4\sqrt2-5$ で $\int F_M\,d\mu=\mathcal M,\ \int F_J\,d\mu=\mathcal J$ |
+| 2 | VII 接続 (1)–(4)（`phase7/connection.md`） | $\mathcal AP=U$ の両端の解析解を中点 $m_{\ast}=\lambda/2$ で接続。値・一階・二階微分の列で $\delta(U)$ を作る。全微分と対称操作を除いても一つの項が残る |
+| 3 | VIII 随伴 (2)–(3)（`phase8/adjoint.md`）<br>初期定数（`phase8/constants.md`） | $D=x(4-x)(7-10x-x^2)$、 $c_m=D'(0)D'(\lambda)/(4D(m_{\ast})^3)<0$。 $\delta(U)=c_m\pi^2\int U\,d\mu/(2\sqrt2)$ |
+| 4 | VIII 代数係数 §§1–3（`phase8/algebraic.md`） | 補助変数 $q$ と $\mathscr R=4\sqrt2c_m P_2M_{\ast}-5d$。両端を中点へ運ぶ $q=1$ で $\log7$ の補正が消える。候補倍率は式に含まれるが、初期周期や $L$ 値は入力しない |
+| 5 | IX 連立漸化式（`phase9/holonomic.md`）<br>劣勢解（`phase9/minimal.md`）<br>特異点（`phase9/singularity.md`） | 228 成分に部分和を加える。 $G=\mathscr R/(1-q)$ の元の実枝での通常の留数は $-E$。他の枝の極や対数はこの値を決めない |
 
 したがって第十次の出発点を次に固定する。
 
@@ -90,8 +90,8 @@ $E$ を引かない右の不等式まで保証されたのは $5\le n\le10000$�
 | 発端　`log0`<br>`log1` | 発起人が数論的区別と物理量の接点を問い、Perplexity が発表・検証状況を調査。Claude、ChatGPT、Codex が具体例を検討 | サンライズの議論（非公開） |
 | I　`log2` | Codex が $u=17,18$ を調べ、Claude が最大カットと Feynman パラメータの二つの楕円曲線、規格化と数論的主張を点検。後の訂正を優先 | 報告（`BEDROCK_Claude_report.md`）<br>訂正 §8（`BEDROCK_PhaseII_BANANA_report.md`）<br>コード（`verify_sunrise.py`） |
 | II　`log3` | Claude が 4 ループの $-7,33\pm8\sqrt{17}$ を調べ、Codex が新形式と周期を再計算。非臨界値との関係は数値段階 | 報告（`BEDROCK_PhaseII_BANANA_report.md`）<br>Claude の実装（`phase2/banana_verify.py`）<br>Codex の照合（`codex_phase2/README.md`） |
-| III　`log3 後半`<br>`log4` | Codex が $x$ 側の反復積分候補を作り、Claude が別実装で反証を試みた。$H_{14}$ の区間と $X_{\rm CY}$ の数値を区別 | 候補（`x_research/README.md`）<br>報告（`BEDROCK_PhaseIII_report.md`）<br>検算（`phase3/README.md`） |
-| IV　`log4 後半`<br>`log5` | Codex が $D_1,\Im W$ の M1 を導出。Claude が監査し、$y$ の A の条件を一つに絞り、B を測度と積分に変形 | M1（`y_research/README.md`）<br>報告（`BEDROCK_PhaseIV_report.md`）<br>検算（`phase4/README.md`） |
+| III　`log3 後半`<br>`log4` | Codex が $x$ 側の反復積分候補を作り、Claude が別実装で反証を試みた。 $H_{14}$ の区間と $X_{\rm CY}$ の数値を区別 | 候補（`x_research/README.md`）<br>報告（`BEDROCK_PhaseIII_report.md`）<br>検算（`phase3/README.md`） |
+| IV　`log4 後半`<br>`log5` | Codex が $D_1,\Im W$ の M1 を導出。Claude が監査し、 $y$ の A の条件を一つに絞り、B を測度と積分に変形 | M1（`y_research/README.md`）<br>報告（`BEDROCK_PhaseIV_report.md`）<br>検算（`phase4/README.md`） |
 | V　`log5 後半`<br>`log7` | Codex が A と B の物理側の還元を記述。Claude が周期比と比較の変形を監査 | 総括（`BEDROCK_PhaseV_report.md`）<br>原稿と検算（`phase5/README.md`）<br>監査（`BEDROCK_PhaseV_audit_Claude.md`） |
 | VI　`log6`<br>`log8` | Codex が閉路、保型側の係数、共通測度を構成。単純反転と点ごとの比例に障害。監査は算術側 VII–VIII に続く | 解析（`phase6/README.md`）<br>倍率の判定（`phase6/factor12.md`）<br>監査（`phase7_claude/phase6_audit.md`） |
 | VII　`log9`<br>`log10` | Codex が対称射影・種数 5 の被覆・接続行列式を、Claude が有理性・格子・Hecke 射影を検討 | 解析（`phase7/README.md`）<br>算術（`phase7_claude/README.md`） |
@@ -107,8 +107,8 @@ $E$ を引かない右の不等式まで保証されたのは $5\le n\le10000$�
 
 - **文字の衝突**　III の A・B は $x$ 側、IV 以降は $y$ 側。IV の $\mathcal J$ は Bessel 積分。VI 以降は閉路の保型周期。VIII–IX の $q$ は Fourier 変数とは異なる。[記号表](NOTATION.md) に枝と適用箇所がある。
 - **監査の範囲**　第五次の監査（`BEDROCK_PhaseV_audit_Claude.md`）は区間コード全体の再検証を含まない。第六次の監査（`phase7_claude/phase6_audit.md`）と再監査 §§3–4（`phase8_claude/reaudit.md`）でも $D_j$ の保型性や入替え計算の定数項は独立再導出が未了。研究用原稿、別実装、外部査読、形式検証を区別する。
-- **算術側の訂正**　合同式 $f_{14}\equiv\theta g\bmod 14$ と射影 $e_4$ は VIII の再監査 §§1,5（`phase8_claude/reaudit.md`）を使う。$m(P)=\pi Y_{\rm CY}/112+(5/7)m(Q)$ は座標上の分解。重さ 2 の部分空間とサイクルを同定するには有理基底と交叉形式の前提（`phase8_claude/pairing.md`）が残る。モチーフ間の対応や $R_4=\mathcal M/L'(f_{14},0)$ の有理性・分母上界（`phase7_claude/denominator_bound.md`）も未確立。
-- **別の未解決問題**　III の $x(-7)$ の候補と $\Re W$ の定数（`BEDROCK_PhaseIII_report.md`）、共役二点での数値関係（`codex_phase2/README.md`）、$m(Q)\overset{?}{=}-8L'(g,-1)$（`phase8_claude/mQ_conditions.md`）は保留。兄弟多項式 $R=(1+x)(1+y)(x+y)+z$ には既に VII の $m(R)=-3L'(g,-1)$ の原稿（`phase7/regulator/R.md`）がある。$m(Q)=8m(R)/3$ は未証明。本命 B の還元にはこの特殊値を要しない。
+- **算術側の訂正**　合同式 $f_{14}\equiv\theta g\bmod 14$ と射影 $e_4$ は VIII の再監査 §§1,5（`phase8_claude/reaudit.md`）を使う。 $m(P)=\pi Y_{\rm CY}/112+(5/7)m(Q)$ は座標上の分解。重さ 2 の部分空間とサイクルを同定するには有理基底と交叉形式の前提（`phase8_claude/pairing.md`）が残る。モチーフ間の対応や $R_4=\mathcal M/L'(f_{14},0)$ の有理性・分母上界（`phase7_claude/denominator_bound.md`）も未確立。
+- **別の未解決問題**　III の $x(-7)$ の候補と $\Re W$ の定数（`BEDROCK_PhaseIII_report.md`）、共役二点での数値関係（`codex_phase2/README.md`）、 $m(Q)\overset{?}{=}-8L'(g,-1)$（`phase8_claude/mQ_conditions.md`）は保留。兄弟多項式 $R=(1+x)(1+y)(x+y)+z$ には既に VII の $m(R)=-3L'(g,-1)$ の原稿（`phase7/regulator/R.md`）がある。 $m(Q)=8m(R)/3$ は未証明。本命 B の還元にはこの特殊値を要しない。
 - **再探索の前に**　[非存在の一覧](OBSTRUCTIONS.md) で関数体、微分系、補助列、周回の仮定を確認する。例えば積分内部の微分消去（`phase9/domb/telescoper.md`）は成功しているが、部分和に対する指定の望遠鏡証明書（`phase9/certificate.md`）は排除されている。
 
 <a id="reproduce"></a>
