@@ -1,4 +1,4 @@
-# BEDROCK　研究引き継ぎ
+# BEDROCK　研究進捗
 
 **Phase IX.5 · 2026-12-14**　[概要](../README.ja.md) ｜ [English](../README.md) ｜ [主張・依存関係・査読状況](STATUS.md) ｜ [非存在定理の範囲](OBSTRUCTIONS.md) ｜ [記号・経路・規格化](NOTATION.md) ｜ [第十次の出発点](NEXT.md)
 
