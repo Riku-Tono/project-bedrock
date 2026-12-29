@@ -2,7 +2,7 @@
 
 [English](README.md) · 日本語 · Phase IX.5 · 2026年12月14日
 
-[![全バージョン共通の DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25769302.svg)](https://doi.org/10.5281/zenodo.25769302)
+[![v1.1.0 の DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25770109.svg)](https://doi.org/10.5281/zenodo.25770109)
 
 素粒子物理と数論で別々の計算をすると、どちらの答えも $8.66669639763812\ldots$ で始まる。この二つの数は厳密に等しいのだろうか。Project BEDROCK では、物理の計算に使うファインマン積分と、数論で研究される保型形式の間に、この一致を説明する関係を探している。
 
@@ -142,6 +142,6 @@ $$
 
 > Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0). Research notes and verification code.
 
-[全バージョン共通の DOI](https://doi.org/10.5281/zenodo.25769302) · [引用情報](CITATION.cff)
+[v1.1.0 の Zenodo DOI](https://doi.org/10.5281/zenodo.25770109) · [全バージョン共通の DOI](https://doi.org/10.5281/zenodo.25769302) · [引用情報](CITATION.cff)
 
 [MIT ライセンス](LICENSE.txt) · Copyright © 2026 Riku Tono

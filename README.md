@@ -2,7 +2,7 @@
 
 English · [日本語](README.ja.md) · Phase IX.5 · Research snapshot of 14 December 2026
 
-[![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25769302.svg)](https://doi.org/10.5281/zenodo.25769302)
+[![DOI for v1.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25770109.svg)](https://doi.org/10.5281/zenodo.25770109)
 
 A calculation from particle physics and a calculation from number theory both give $8.66669639763812\ldots$. Do they agree exactly? Project BEDROCK investigates this question using a Feynman integral, a modular form, and a set of reproducible numerical checks.
 
@@ -139,6 +139,6 @@ Readers can rerun the published code and compare the saved outputs. The public f
 
 > Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0). Research notes and verification code.
 
-[DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
+[Zenodo DOI for v1.1.0](https://doi.org/10.5281/zenodo.25770109) · [DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
 
 [MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono
