@@ -3,6 +3,7 @@ message: "If you use the research notes, verification code or numerical results,
 type: software
 title: "Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5)"
 version: "1.0.0"
+doi: "10.5281/zenodo.25769303"
 date-released: "2026-12-30"
 authors:
   - family-names: Tono
