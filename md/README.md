@@ -8,7 +8,7 @@
 - **To check the normalization**, follow the physical and modular calculations separately in §1, keeping [§§4–7 of the notation guide](NOTATION.md#interval) at hand. The [claim status table](STATUS.md) lists the evidence and dependencies for each step.
 - **To reproduce the calculations**, start with the [two standard-library checks](#reproduce). You can compare the results with saved outputs without repeating the earlier integer-relation searches.
 
-Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. Manuscript and script paths in this guide are relative to `handoff/bedrock/`. For instance, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. The [index](ARCHIVE.md) lists the manuscripts by topic. The [Japanese original](../zip/BEDROCK-PhaseIX.5-Handoff.zip) uses the same paths.
+Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. Manuscript and script paths in this guide are relative to `handoff/bedrock/`. For instance, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. The [index](ARCHIVE.md) lists the manuscripts by topic. The [Japanese edition](../zip/BEDROCK-PhaseIX.5-Handoff.zip) uses the same paths.
 
 ## 1. From a Feynman integral to one unknown constant
 
@@ -99,25 +99,25 @@ The first bound applies to the **centered** sequence $s_n-E$ at every index from
 
 ## 2. Research history and division of work
 
-The following table maps the project's account of the work to public manuscripts and verification code. The identifiers `log0` through `log13` refer to private conversations. The original README in the archive mentions those logs, but the public ZIP omits them. For the scope of each result, consult the manuscripts, corrections and [claim status table](STATUS.md).
+The following table connects each stage of the research to the public manuscripts and verification code. Proposals describe the work planned at the time. To assess the results, consult the manuscripts, corrections and [claim status table](STATUS.md).
 
 | Stage | Work recorded by the project | Where to look |
 |---|---|---|
-| Origins · `log0`, `log1` | The project lead asked how arithmetic distinctions affect physical quantities. Perplexity surveyed publication and verification status. Claude, ChatGPT and Codex considered examples. | Private discussion of the sunrise integral |
-| I · `log2` | Codex investigated $u=17,18$. Claude checked the two elliptic curves from the maximal cut and the Feynman parameters, the normalization and the arithmetic claims. The later corrections take precedence. | `BEDROCK_Claude_report.md`<br>`BEDROCK_PhaseII_BANANA_report.md`, §8<br>`verify_sunrise.py` |
-| II · `log3` | Claude studied the four-loop integral at $-7,33\pm8\sqrt{17}$. Codex recomputed the newforms and periods. The relation to a noncritical value was numerical at this stage. | `BEDROCK_PhaseII_BANANA_report.md`<br>`phase2/banana_verify.py`<br>`codex_phase2/README.md` |
-| III · late `log3`, `log4` | Codex proposed iterated integrals for the $x$ coordinate. Claude tried to refute the formulas using an independent implementation. The interval for $H_{14}$ and the numerical value of $X_{\rm CY}$ have different evidential status. | `x_research/README.md`<br>`BEDROCK_PhaseIII_report.md`<br>`phase3/README.md` |
-| IV · late `log4`, `log5` | Codex derived M1 for $D_1,\Im W$. Claude reviewed the derivation, narrowed A for $y$ to one condition and reformulated B using measures and integrals. | `y_research/README.md`<br>`BEDROCK_PhaseIV_report.md`<br>`phase4/README.md` |
-| V · late `log5`, `log7` | Codex wrote up A and the physical reduction of B. Claude checked the period ratios and the reformulation of the comparison. | `BEDROCK_PhaseV_report.md`<br>`phase5/README.md`<br>`BEDROCK_PhaseV_audit_Claude.md` |
-| VI · `log6`, `log8` | Codex constructed the cycle and common measure and determined the modular factor. The simple inversion and pointwise proportionality arguments ran into obstructions. Arithmetic reviews continued through Phases VII and VIII. | `phase6/README.md`<br>`phase6/factor12.md`<br>`phase7_claude/phase6_audit.md` |
-| VII · `log9`, `log10` | Codex investigated symmetry projections, a genus-5 cover and the connection determinant. Claude studied rationality, lattices and Hecke projections. | `phase7/README.md`<br>`phase7_claude/README.md` |
-| VIII · late `log10`, `log11` | Codex compared the specified differential systems and constructed the series with algebraic coefficients. Claude studied the fifth component and the boundary and corrected the Phase VII arithmetic analysis. | `phase8/README.md`<br>`phase8_claude/README.md`<br>`phase8_claude/reaudit.md` |
-| IX · `log12` | Codex combined the tail estimates, integer interval arithmetic, monodromy differences and nonexistence results for specified classes. The constant on the original real branch remains undetermined. | `phase9/README.md`<br>`phase9/checks/run_all.py` |
-| IX.5 · `log13` | The project paused the search to document dependencies, the remaining coefficient and reproduction steps. | [Claim status](STATUS.md)<br>[Next question](NEXT.md) |
+| Origins | The project lead asked how arithmetic distinctions affect physical quantities. Perplexity surveyed publication and verification status. Claude, ChatGPT and Codex considered examples. | For the sunrise integral, see the Phase I report and its corrections below. |
+| I | Codex investigated $u=17,18$. Claude checked the two elliptic curves from the maximal cut and the Feynman parameters, the normalization and the arithmetic claims. The later corrections take precedence. | `BEDROCK_Claude_report.md`<br>`BEDROCK_PhaseII_BANANA_report.md`, §8<br>`verify_sunrise.py` |
+| II | Claude studied the four-loop integral at $-7,33\pm8\sqrt{17}$. Codex recomputed the newforms and periods. The relation to a noncritical value was numerical at this stage. | `BEDROCK_PhaseII_BANANA_report.md`<br>`phase2/banana_verify.py`<br>`codex_phase2/README.md` |
+| III | Codex proposed iterated integrals for the $x$ coordinate. Claude tried to refute the formulas using an independent implementation. The interval for $H_{14}$ and the numerical value of $X_{\rm CY}$ have different evidential status. | `x_research/README.md`<br>`BEDROCK_PhaseIII_report.md`<br>`phase3/README.md` |
+| IV | Codex derived M1 for $D_1,\Im W$. Claude reviewed the derivation, narrowed A for $y$ to one condition and reformulated B using measures and integrals. | `y_research/README.md`<br>`BEDROCK_PhaseIV_report.md`<br>`phase4/README.md` |
+| V | Codex wrote up A and the physical reduction of B. Claude checked the period ratios and the reformulation of the comparison. | `BEDROCK_PhaseV_report.md`<br>`phase5/README.md`<br>`BEDROCK_PhaseV_audit_Claude.md` |
+| VI | Codex constructed the cycle and common measure and determined the modular factor. The simple inversion and pointwise proportionality arguments ran into obstructions. Arithmetic reviews continued through Phases VII and VIII. | `phase6/README.md`<br>`phase6/factor12.md`<br>`phase7_claude/phase6_audit.md` |
+| VII | Codex investigated symmetry projections, a genus-5 cover and the connection determinant. Claude studied rationality, lattices and Hecke projections. | `phase7/README.md`<br>`phase7_claude/README.md` |
+| VIII | Codex compared the specified differential systems and constructed the series with algebraic coefficients. Claude studied the fifth component and the boundary and corrected the Phase VII arithmetic analysis. | `phase8/README.md`<br>`phase8_claude/README.md`<br>`phase8_claude/reaudit.md` |
+| IX | Codex combined the tail estimates, integer interval arithmetic, monodromy differences and nonexistence results for specified classes. The constant on the original real branch remains undetermined. | `phase9/README.md`<br>`phase9/checks/run_all.py` |
+| IX.5 | The project paused the search to document dependencies, the remaining coefficient and reproduction steps. | [Claim status](STATUS.md)<br>[Next question](NEXT.md) |
 
 ChatGPT helped organize the questions, suggested how to divide the work and proposed counterexample searches and checks. The project lead directed the research and coordinated the handoffs. The available materials do not document independent checks or reviews by Perplexity at each later stage.
 
-**Gaps in the record.** A standalone copy of `sunrise-note-ja.md` from `log1` could not be located. For Phase I use the report and corrections listed above. The Phase III and IV briefs (`BEDROCK_PhaseIII_Claude.md` and `BEDROCK_PhaseIV_Claude.md`) record the problem statements. The extracted `handoff/bedrock/README.md` also points to the individual manuscripts.
+**Gaps in the record.** A standalone copy of `sunrise-note-ja.md` could not be located. For Phase I use the report and corrections listed above. The Phase III and IV briefs (`BEDROCK_PhaseIII_Claude.md` and `BEDROCK_PhaseIV_Claude.md`) record the problem statements. The extracted `handoff/bedrock/README.md` also points to the individual manuscripts.
 
 ## 3. Reusing earlier results
 

@@ -83,25 +83,25 @@ $E$ を引かない右の不等式まで保証されたのは $5\le n\le10000$�
 
 ## 2　プロジェクトに記録された調査・検証の分担
 
-プロジェクトに記録された作業の流れを、公開した原稿や検算コードと対応づけた。表の `log0` から `log13` は非公開の会話記録を識別する番号で、公開 ZIP には含まれない。ZIP 内の旧 README にはログの同梱を前提とした記述が残っている。検証範囲は各原稿、訂正、[主要主張の判定表](STATUS.ja.md) で確認できる。
+各段階の作業と、対応する原稿・検算コードを以下に示す。依頼や計画は当時の提案であり、成果の判定には原稿と訂正を優先する。検証範囲は[主要主張の判定表](STATUS.ja.md)で確認できる。
 
-| 段階・経緯 | 主な担当と到達点 | 原稿・実装の入口 |
+| 段階 | 主な担当と到達点 | 原稿・実装の入口 |
 |---|---|---|
-| 発端　`log0`<br>`log1` | 発起人が数論的区別と物理量の接点を問い、Perplexity が発表・検証状況を調査。Claude、ChatGPT、Codex が具体例を検討 | サンライズの議論（非公開） |
-| I　`log2` | Codex が $u=17,18$ を調べ、Claude が最大カットと Feynman パラメータの二つの楕円曲線、規格化と数論的主張を点検。後の訂正を優先 | 報告（`BEDROCK_Claude_report.md`）<br>訂正 §8（`BEDROCK_PhaseII_BANANA_report.md`）<br>コード（`verify_sunrise.py`） |
-| II　`log3` | Claude が 4 ループの $-7,33\pm8\sqrt{17}$ を調べ、Codex が新形式と周期を再計算。非臨界値との関係は数値段階 | 報告（`BEDROCK_PhaseII_BANANA_report.md`）<br>Claude の実装（`phase2/banana_verify.py`）<br>Codex の照合（`codex_phase2/README.md`） |
-| III　`log3 後半`<br>`log4` | Codex が $x$ 側の反復積分候補を作り、Claude が別実装で反証を試みた。 $H_{14}$ の区間と $X_{\rm CY}$ の数値を区別 | 候補（`x_research/README.md`）<br>報告（`BEDROCK_PhaseIII_report.md`）<br>検算（`phase3/README.md`） |
-| IV　`log4 後半`<br>`log5` | Codex が $D_1,\Im W$ の M1 を導出。Claude が監査し、 $y$ の A の条件を一つに絞り、B を測度と積分に変形 | M1（`y_research/README.md`）<br>報告（`BEDROCK_PhaseIV_report.md`）<br>検算（`phase4/README.md`） |
-| V　`log5 後半`<br>`log7` | Codex が A と B の物理側の還元を記述。Claude が周期比と比較の変形を監査 | 総括（`BEDROCK_PhaseV_report.md`）<br>原稿と検算（`phase5/README.md`）<br>監査（`BEDROCK_PhaseV_audit_Claude.md`） |
-| VI　`log6`<br>`log8` | Codex が閉路、保型側の係数、共通測度を構成。単純反転と点ごとの比例に障害。監査は算術側 VII–VIII に続く | 解析（`phase6/README.md`）<br>倍率の判定（`phase6/factor12.md`）<br>監査（`phase7_claude/phase6_audit.md`） |
-| VII　`log9`<br>`log10` | Codex が対称射影・種数 5 の被覆・接続行列式を、Claude が有理性・格子・Hecke 射影を検討 | 解析（`phase7/README.md`）<br>算術（`phase7_claude/README.md`） |
-| VIII　`log10 後半`<br>`log11` | Codex が指定微分系の比較と代数係数化を実施。Claude が第五成分と境界を検討し、第七次算術側を訂正 | 解析（`phase8/README.md`）<br>算術（`phase8_claude/README.md`）<br>再監査（`phase8_claude/reaudit.md`） |
-| IX　`log12` | Codex が尾、整数区間、周回差、指定クラスでの非存在を整理。元の実枝の定数が残る | 総括（`phase9/README.md`）<br>一括検算（`phase9/checks/run_all.py`） |
-| IX.5　`log13` | 探索をいったん区切り、依存関係、未決定の係数、再現手順を整理 | [主張台帳](STATUS.ja.md)<br>[次の問い](NEXT.ja.md) |
+| 発端 | 発起人が数論的区別と物理量の接点を問い、Perplexity が発表・検証状況を調査。Claude、ChatGPT、Codex が具体例を検討 | サンライズ積分の検討は第一次の報告と訂正を参照 |
+| I | Codex が $u=17,18$ を調べ、Claude が最大カットと Feynman パラメータの二つの楕円曲線、規格化と数論的主張を点検。後の訂正を優先 | 報告（`BEDROCK_Claude_report.md`）<br>訂正 §8（`BEDROCK_PhaseII_BANANA_report.md`）<br>コード（`verify_sunrise.py`） |
+| II | Claude が 4 ループの $-7,33\pm8\sqrt{17}$ を調べ、Codex が新形式と周期を再計算。非臨界値との関係は数値段階 | 報告（`BEDROCK_PhaseII_BANANA_report.md`）<br>Claude の実装（`phase2/banana_verify.py`）<br>Codex の照合（`codex_phase2/README.md`） |
+| III | Codex が $x$ 側の反復積分候補を作り、Claude が別実装で反証を試みた。 $H_{14}$ の区間と $X_{\rm CY}$ の数値を区別 | 候補（`x_research/README.md`）<br>報告（`BEDROCK_PhaseIII_report.md`）<br>検算（`phase3/README.md`） |
+| IV | Codex が $D_1,\Im W$ の M1 を導出。Claude が監査し、 $y$ の A の条件を一つに絞り、B を測度と積分に変形 | M1（`y_research/README.md`）<br>報告（`BEDROCK_PhaseIV_report.md`）<br>検算（`phase4/README.md`） |
+| V | Codex が A と B の物理側の還元を記述。Claude が周期比と比較の変形を監査 | 総括（`BEDROCK_PhaseV_report.md`）<br>原稿と検算（`phase5/README.md`）<br>監査（`BEDROCK_PhaseV_audit_Claude.md`） |
+| VI | Codex が閉路、保型側の係数、共通測度を構成。単純反転と点ごとの比例に障害。監査は算術側 VII–VIII に続く | 解析（`phase6/README.md`）<br>倍率の判定（`phase6/factor12.md`）<br>監査（`phase7_claude/phase6_audit.md`） |
+| VII | Codex が対称射影・種数 5 の被覆・接続行列式を、Claude が有理性・格子・Hecke 射影を検討 | 解析（`phase7/README.md`）<br>算術（`phase7_claude/README.md`） |
+| VIII | Codex が指定微分系の比較と代数係数化を実施。Claude が第五成分と境界を検討し、第七次算術側を訂正 | 解析（`phase8/README.md`）<br>算術（`phase8_claude/README.md`）<br>再監査（`phase8_claude/reaudit.md`） |
+| IX | Codex が尾、整数区間、周回差、指定クラスでの非存在を整理。元の実枝の定数が残る | 総括（`phase9/README.md`）<br>一括検算（`phase9/checks/run_all.py`） |
+| IX.5 | 探索をいったん区切り、依存関係、未決定の係数、再現手順を整理 | [主張台帳](STATUS.ja.md)<br>[次の問い](NEXT.ja.md) |
 
 **ChatGPT** は各段階で論点を整理し、課題の分担、反例や監査の観点を提案した。発起人が研究の方向と受け渡しを調整した。Perplexity の後続各段階における独立検算・査読の完了を裏付ける資料は確認できない。
 
-**資料不足。** `log1` の `sunrise-note-ja.md` は現存する単独ファイルを確認できない。第一次の議論には上表の報告と訂正を使う。第三・四次の依頼文 III（`BEDROCK_PhaseIII_Claude.md`）・依頼文 IV（`BEDROCK_PhaseIV_Claude.md`）は問題設定の記録である。各段階をまたいで調べるときは、展開した `handoff/bedrock/README.md` から個別の原稿をたどれる。
+**資料不足。** `sunrise-note-ja.md` は現存する単独ファイルを確認できない。第一次の議論には上表の報告と訂正を使う。第三・四次の依頼文 III（`BEDROCK_PhaseIII_Claude.md`）・依頼文 IV（`BEDROCK_PhaseIV_Claude.md`）は問題設定の記録である。各段階をまたいで調べるときは、展開した `handoff/bedrock/README.md` から個別の原稿をたどれる。
 
 ## 3　過去の結論を再利用するときの注意
 

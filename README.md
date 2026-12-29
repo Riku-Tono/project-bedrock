@@ -2,7 +2,7 @@
 
 English · [日本語](README.ja.md) · Phase IX.5 · Research snapshot of 14 December 2026
 
-[![DOI for v1.1.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25770109.svg)](https://doi.org/10.5281/zenodo.25770109)
+[![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25769302.svg)](https://doi.org/10.5281/zenodo.25769302)
 
 A calculation from particle physics and a calculation from number theory both give $8.66669639763812\ldots$. Do they agree exactly? Project BEDROCK investigates this question using a Feynman integral, a modular form, and a set of reproducible numerical checks.
 
@@ -12,7 +12,7 @@ $$
 
 **Open conjecture.** The [Phase V calculations](md/STATUS.md#measures) suggest the factor 12. The [Phase IX bounds](md/STATUS.md#phase9) still allow a small nonzero discrepancy.
 
-**[Download the full English edition](https://github.com/Riku-Tono/project-bedrock/releases/download/v1.1.0/BEDROCK-PhaseIX.5-English.zip)** · [Japanese original](zip/BEDROCK-PhaseIX.5-Handoff.zip) · [Manuscript index](md/ARCHIVE.md)
+**[Download the full English edition](https://github.com/Riku-Tono/project-bedrock/releases/download/v1.1.1/BEDROCK-PhaseIX.5-English.zip)** · [Download the Japanese edition](https://github.com/Riku-Tono/project-bedrock/releases/download/v1.1.1/BEDROCK-PhaseIX.5-Handoff.zip) · [Manuscript index](md/ARCHIVE.md)
 
 The English ZIP includes all 100 Markdown files in translation, with the original file names and directory structure. Extract either edition into a fresh folder and open `README.md`. To compare the texts, extract them into separate folders.
 
@@ -20,7 +20,7 @@ The English ZIP includes all 100 Markdown files in translation, with the origina
 
 ## Reproduce the checks
 
-Download the [v1.1.0 source ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.1.0.zip) and extract it, or clone the repository. From the directory containing `README.md` and `zip/`, run these commands with Python 3.13. These checks use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
+Download the [v1.1.1 source ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.1.1.zip) and extract it, or clone the repository. From the directory containing `README.md` and `zip/`, run these commands with Python 3.13. These checks use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
 
 ~~~sh
 python -m zipfile -e zip/BEDROCK-PhaseIX.5-English.zip handoff
@@ -96,7 +96,7 @@ $$
 
 ## Research notes
 
-The guides below are available in English and [Japanese](README.ja.md#notes). The [manuscript index](md/ARCHIVE.md) covers both editions. All 178 other files, including the verification code, tables and saved calculation outputs, are identical in the two archives. Paths to manuscripts and scripts in the guides are relative to `handoff/bedrock/` after extraction. Neither edition includes conversation logs. The original Japanese README refers to records that were omitted from public distribution.
+The guides below are available in English and [Japanese](README.ja.md#notes). The [manuscript index](md/ARCHIVE.md) covers both editions. All 178 other files, including the verification code, tables and saved calculation outputs, are identical in the two archives. Paths to manuscripts and scripts in the guides are relative to `handoff/bedrock/` after extraction. Neither edition includes conversation logs.
 
 | Question | Where to start |
 |---|---|
@@ -137,8 +137,8 @@ Readers can rerun the published code and compare the saved outputs. The public f
 
 ## Citation and license
 
-> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0). Research notes and verification code.
+> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.1](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.1). Research notes and verification code.
 
-[Zenodo DOI for v1.1.0](https://doi.org/10.5281/zenodo.25770109) · [DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
+[DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
 
 [MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono
