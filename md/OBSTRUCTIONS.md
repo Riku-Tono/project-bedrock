@@ -2,7 +2,7 @@
 
 [日本語](OBSTRUCTIONS.ja.md) · [Research guide](README.md) · [Claim status](STATUS.md) · [Notation and branches](NOTATION.md) · [Starting points for Phase X](NEXT.md)
 
-> **Manuscripts and verification scripts.** Extract the [public ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. All archive paths below are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
+> **Manuscripts and verification scripts.** Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. All archive paths below are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
 
 **Whether the connection coefficient $E=\mathscr R(1)=16\delta(F_M)-5\delta(F_J)$ vanishes remains open.** This index lists the hypotheses refuted in the research manuscripts and the nonexistence results proved under specific assumptions. Before trying a new approach, identify which assumptions it changes. The scripts check selected equations and inequalities. Independent review and formal verification of the full proofs remain incomplete.
 

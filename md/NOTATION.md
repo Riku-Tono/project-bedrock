@@ -2,7 +2,7 @@
 
 [日本語](NOTATION.ja.md) · [Research guide](README.md) · [Claim status](STATUS.md) · [Obstructions](OBSTRUCTIONS.md) · [Starting points for Phase X](NEXT.md)
 
-> **Manuscripts and verification scripts.** Extract the [public ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. All paths in the text are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
+> **Manuscripts and verification scripts.** Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. All paths in the text are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
 
 If you start with Phase IX, follow [§4 on the real interval](#interval), [§5 on the connection determinant](#connection), [§6 on the auxiliary series](#series), and [§7 on monodromy](#loops) in order. [Section 8](#symbols) lists symbols with several meanings. This guide uses the subscripts $\mathrm{kin},\mathrm{CY},\mathrm{per},\mathrm{F}$ and the variables $\tilde x,\tilde y,\tilde z$ to distinguish symbols that the manuscripts reuse. A question mark over an equals sign marks an open problem.
 

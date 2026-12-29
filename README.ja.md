@@ -2,7 +2,7 @@
 
 [English](README.md) · 日本語 · Phase IX.5 · 2026年12月14日
 
-[![v1.0.0 の DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25769303.svg)](https://doi.org/10.5281/zenodo.25769303)
+[![全バージョン共通の DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25769302.svg)](https://doi.org/10.5281/zenodo.25769302)
 
 素粒子物理と数論で別々の計算をすると、どちらの答えも $8.66669639763812\ldots$ で始まる。この二つの数は厳密に等しいのだろうか。Project BEDROCK では、物理の計算に使うファインマン積分と、数論で研究される保型形式の間に、この一致を説明する関係を探している。
 
@@ -12,13 +12,17 @@ $$
 
 **この予想は未解決。** [第五次の計算](md/STATUS.ja.md#measures) で倍率 12 が浮かび上がった。[第九次の区間評価](md/STATUS.ja.md#phase9) でも、ごく小さな差が残る可能性は排除できていない。
 
+**[英語版 ZIP をダウンロード](https://github.com/Riku-Tono/project-bedrock/releases/download/v1.1.0/BEDROCK-PhaseIX.5-English.zip)** ・ [日本語原本](zip/BEDROCK-PhaseIX.5-Handoff.zip) ・ [原稿一覧](md/ARCHIVE.md)
+
+英語版は Markdown 100件を本文まで英訳し、日本語原本と同じファイル名、同じフォルダ構成にした。展開後は最上位の `README.md` から読める。日英を対照するときは別々のフォルダに展開する。
+
 [検算を再現する](#reproduce) ・ [記号の早見表](#symbols) ・ [研究資料](#notes) ・ [調査と検証の記録](#verification) ・ [引用とライセンス](#citation)
 
 <a id="reproduce"></a>
 
 ## 最短の再現手順
 
-[v1.0.0 のソース ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.0.0.zip) を展開するか、リポジトリをクローンする。Python 3.13 を使い、リポジトリのルートで次の 3 行を実行する。新しい `handoff/` に展開し、標準ライブラリだけで検算できる。`assert` を有効にするため、`PYTHONOPTIMIZE` は設定せず、`-O` や `-OO` は付けない。
+[v1.1.0 のソース ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.1.0.zip) を展開するか、リポジトリをクローンする。Python 3.13 を使い、リポジトリのルートで次の 3 行を実行する。新しい `handoff/` に展開し、標準ライブラリだけで検算できる。`assert` を有効にするため、`PYTHONOPTIMIZE` は設定せず、`-O` や `-OO` は付けない。
 
 ~~~sh
 python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
@@ -68,7 +72,7 @@ $P$ は同時回転で不変なので $x_5=1$ に固定できる。 $Q$ の $z$ 
 
 ## 研究資料
 
-`md/` の文書は GitHub 上で読める。個別の原稿、検算コード、数表、保存出力は [公開 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) に収めた。文書内の資料のパスは展開後の `handoff/bedrock/` を起点とする。ZIP 内の旧 README には会話ログの同梱を前提とした記述があるが、公開版にログは含まれない。
+`md/` の文書は GitHub 上で読める。個別の原稿は [日本語原本](zip/BEDROCK-PhaseIX.5-Handoff.zip) と [英語版](zip/BEDROCK-PhaseIX.5-English.zip) に収めた。検算コード、数表、保存出力など、原稿以外の178件は両版で同一である。文書内の資料のパスは展開後の `handoff/bedrock/` を起点とする。日本語原本の旧 README には会話ログの同梱を前提とした記述があるが、どちらの ZIP にも会話ログは含まれない。
 
 | 知りたいこと | 読み始める文書 |
 |---|---|
@@ -136,8 +140,8 @@ $$
 
 ## 引用とライセンス
 
-> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.0.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.0.0). Research notes and verification code.
+> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0). Research notes and verification code.
 
-[v1.0.0 の Zenodo DOI](https://doi.org/10.5281/zenodo.25769303) · [全バージョン共通の DOI](https://doi.org/10.5281/zenodo.25769302) · [引用情報](CITATION.cff)
+[全バージョン共通の DOI](https://doi.org/10.5281/zenodo.25769302) · [引用情報](CITATION.cff)
 
 [MIT ライセンス](LICENSE.txt) · Copyright © 2026 Riku Tono

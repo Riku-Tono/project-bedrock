@@ -2,7 +2,7 @@
 
 English · [日本語](README.ja.md) · Phase IX.5 · Research snapshot of 14 December 2026
 
-[![DOI for v1.0.0](https://zenodo.org/badge/DOI/10.5281/zenodo.25769303.svg)](https://doi.org/10.5281/zenodo.25769303)
+[![DOI for all versions](https://zenodo.org/badge/DOI/10.5281/zenodo.25769302.svg)](https://doi.org/10.5281/zenodo.25769302)
 
 A calculation from particle physics and a calculation from number theory both give $8.66669639763812\ldots$. Do they agree exactly? Project BEDROCK investigates this question using a Feynman integral, a modular form, and a set of reproducible numerical checks.
 
@@ -12,14 +12,18 @@ $$
 
 **Open conjecture.** The [Phase V calculations](md/STATUS.md#measures) suggest the factor 12. The [Phase IX bounds](md/STATUS.md#phase9) still allow a small nonzero discrepancy.
 
+**[Download the full English edition](https://github.com/Riku-Tono/project-bedrock/releases/download/v1.1.0/BEDROCK-PhaseIX.5-English.zip)** · [Japanese original](zip/BEDROCK-PhaseIX.5-Handoff.zip) · [Manuscript index](md/ARCHIVE.md)
+
+The English ZIP includes all 100 Markdown files in translation, with the original file names and directory structure. Extract either edition into a fresh folder and open `README.md`. To compare the texts, extract them into separate folders.
+
 [Run the checks](#reproduce-the-checks) · [Symbols](#symbols) · [Research notes](#research-notes) · [Recorded workflow](#research-and-verification) · [Citation and license](#citation-and-license)
 
 ## Reproduce the checks
 
-Download the [v1.0.0 source ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.0.0.zip) and extract it, or clone the repository. From the directory containing `README.md` and `zip/`, run these commands with Python 3.13. These checks use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
+Download the [v1.1.0 source ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.1.0.zip) and extract it, or clone the repository. From the directory containing `README.md` and `zip/`, run these commands with Python 3.13. These checks use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
 
 ~~~sh
-python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
+python -m zipfile -e zip/BEDROCK-PhaseIX.5-English.zip handoff
 python -B handoff/bedrock/phase9/modular/enclosure.py
 python -B handoff/bedrock/phase9/checks/ratios.py
 ~~~
@@ -27,7 +31,7 @@ python -B handoff/bedrock/phase9/checks/ratios.py
 - **`enclosure.py`** should print `R(1) outward enclosure [-4550, 4551] * 10^(-1045)`. This interval contains zero, so the calculation cannot decide the equality.
 - **`ratios.py`** checks indices 0 through 96. The expected failures are `[0, 1, 2, 3, 4]`. The [inequality under study](#what-remains-open) starts at index 5.
 
-The [original Phase IX.5 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) holds the manuscripts, scripts, tables, and saved outputs. If you downloaded just that file, extract it into `handoff/` and run the last two commands from the folder containing `handoff/`. The [reproduction guide](md/README.md#reproduce) covers all 39 checks for Phases VI–IX and selected earlier calculations.
+If you downloaded only the [English ZIP](zip/BEDROCK-PhaseIX.5-English.zip) or the [Japanese ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip), extract it into `handoff/` and run the last two commands from the folder containing `handoff/`. The [reproduction guide](md/README.md#reproduce) covers all 39 checks for Phases VI–IX and selected earlier calculations.
 
 ## Symbols
 
@@ -92,7 +96,7 @@ $$
 
 ## Research notes
 
-The guides below are available in English and [Japanese](README.ja.md#notes). The [English manuscript index](md/ARCHIVE.md) lists all 100 Markdown files in the original Japanese archive. Paths to manuscripts and scripts in the guides are relative to `handoff/bedrock/` after extraction. The original README inside the ZIP mentions conversation logs, which are absent from the public archive.
+The guides below are available in English and [Japanese](README.ja.md#notes). The [manuscript index](md/ARCHIVE.md) covers both editions. All 178 other files, including the verification code, tables and saved calculation outputs, are identical in the two archives. Paths to manuscripts and scripts in the guides are relative to `handoff/bedrock/` after extraction. Neither edition includes conversation logs. The original Japanese README refers to records that were omitted from public distribution.
 
 | Question | Where to start |
 |---|---|
@@ -133,8 +137,8 @@ Readers can rerun the published code and compare the saved outputs. The public f
 
 ## Citation and license
 
-> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.0.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.0.0). Research notes and verification code.
+> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.1.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0). Research notes and verification code.
 
-[Zenodo DOI for v1.0.0](https://doi.org/10.5281/zenodo.25769303) · [DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
+[DOI for all versions](https://doi.org/10.5281/zenodo.25769302) · [Citation metadata](CITATION.cff)
 
 [MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono

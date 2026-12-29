@@ -2,7 +2,7 @@
 
 [日本語](NEXT.ja.md) · [Project overview](../README.md) · [Research guide](README.md) · [Claim status](STATUS.md) · [Notation and branches](NOTATION.md) · [Obstructions](OBSTRUCTIONS.md)
 
-> **Manuscripts and verification scripts.** Extract the [public ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. All archive paths below are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
+> **Manuscripts and verification scripts.** Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. All archive paths below are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
 
 **Open problem. Prove analytically and independently that $E=0$ on the branch obtained by continuing the power series at the origin along the real axis.** The manuscripts through Phase IX reduce the problem to two identities.
 

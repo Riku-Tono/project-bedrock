@@ -2,7 +2,7 @@
 
 [日本語](STATUS.ja.md) · Phase IX.5 · [Research guide](README.md) · [Notation and normalization](NOTATION.md) · [Limits of the methods](OBSTRUCTIONS.md) · [Starting points for Phase X](NEXT.md)
 
-> **Reading the manuscripts and running the checks.** Extract the [public ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. All paths in the tables are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
+> **Reading the manuscripts and running the checks.** Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. All paths in the tables are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
 
 **The main conjecture B remains open.** Through Phase IX the project has established the equivalence of the following three questions and obtained an interval enclosing the discrepancy.
 

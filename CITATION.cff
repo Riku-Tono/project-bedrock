@@ -2,14 +2,13 @@ cff-version: 1.2.0
 message: "If you use the research notes, verification code or numerical results, please cite this release."
 type: software
 title: "Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5)"
-version: "1.0.0"
-doi: "10.5281/zenodo.25769303"
+version: "1.1.0"
 date-released: "2026-12-30"
 authors:
   - family-names: Tono
     given-names: Riku
 repository-code: "https://github.com/Riku-Tono/project-bedrock"
-url: "https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.0.0"
+url: "https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.1.0"
 license: MIT
 abstract: >-
   Project BEDROCK investigates a conjectural identity between a linear
@@ -19,10 +18,10 @@ abstract: >-
   integral in two spacetime dimensions. The research notes reduce the
   comparison to the vanishing of a connection coefficient on one real
   branch. An interval calculation bounds this coefficient and the interval
-  contains zero. The conjecture remains open. This release includes English
-  and Japanese research guides, an English manuscript index and the original
-  Phase IX.5 archive of Japanese manuscripts, Python verification scripts,
-  data tables and saved outputs.
+  contains zero. The conjecture remains open. This release provides a complete
+  English translation of all 100 Markdown files alongside the original
+  Japanese archive. Both editions include identical verification scripts,
+  data tables and saved calculation outputs.
 keywords:
   - Mahler measure
   - modular forms

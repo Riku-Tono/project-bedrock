@@ -2,7 +2,7 @@
 
 [Project overview](../README.md) · [Research guide](README.md) · [Claim status](STATUS.md) · [Notation](NOTATION.md) · [Obstructions](OBSTRUCTIONS.md) · [Phase X](NEXT.md)
 
-This English index covers all 100 Markdown files in the [original Phase IX.5 ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip). The manuscripts are in Japanese. Extract the ZIP into `handoff/`. The top-level file `handoff/README.md` introduces the conjecture, the research history, and the shortest verification procedure. **All 99 paths below are relative to `handoff/bedrock/`.**
+All 100 Markdown files are available in the [full English translation](../zip/BEDROCK-PhaseIX.5-English.zip) and the [Japanese original](../zip/BEDROCK-PhaseIX.5-Handoff.zip). Extract either ZIP into `handoff/`. Each entry below uses the same path in both editions. The top-level file `handoff/README.md` introduces the conjecture, the research history, and the shortest verification procedure. **All 99 paths below are relative to `handoff/bedrock/`.**
 
 **The factor 12 remains conjectural.** The project derives the period ratios in Phase V. Its Phase IX interval for the discrepancy contains zero, so it leaves the proposed identity open. The archive includes research questions, derivations, internal reviews, and computational evidence. See [Claim status](STATUS.md) for the assumptions and level of support behind each result.
 

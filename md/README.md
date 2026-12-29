@@ -8,7 +8,7 @@
 - **To check the normalization**, follow the physical and modular calculations separately in §1, keeping [§§4–7 of the notation guide](NOTATION.md#interval) at hand. The [claim status table](STATUS.md) lists the evidence and dependencies for each step.
 - **To reproduce the calculations**, start with the [two standard-library checks](#reproduce). You can compare the results with saved outputs without repeating the earlier integer-relation searches.
 
-Extract the [original ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. Manuscript and script paths in this guide are relative to `handoff/bedrock/`. For instance, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. The [English index](ARCHIVE.md) lists the Japanese manuscripts by topic.
+Extract the [English ZIP](../zip/BEDROCK-PhaseIX.5-English.zip) into `handoff/`. Manuscript and script paths in this guide are relative to `handoff/bedrock/`. For instance, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. The [index](ARCHIVE.md) lists the manuscripts by topic. The [Japanese original](../zip/BEDROCK-PhaseIX.5-Handoff.zip) uses the same paths.
 
 ## 1. From a Feynman integral to one unknown constant
 
@@ -136,7 +136,7 @@ ChatGPT helped organize the questions, suggested how to divide the work and prop
 Run these PowerShell commands from the repository root. If you have already extracted the archive, run only the second command.
 
 ~~~powershell
-python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
+python -m zipfile -e zip/BEDROCK-PhaseIX.5-English.zip handoff
 Set-Location -LiteralPath handoff
 ~~~
 
