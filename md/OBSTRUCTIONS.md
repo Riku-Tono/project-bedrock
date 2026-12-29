@@ -1,101 +1,108 @@
-# 排除された方法と、まだ残る範囲
+# Methods ruled out and what remains open
 
-[研究案内](README.md) · [主張と査読状況](STATUS.md) · [記号・枝](NOTATION.md) · [第十次の出発点](NEXT.md)
+[日本語](OBSTRUCTIONS.ja.md) · [Research guide](README.md) · [Claim status](STATUS.md) · [Notation and branches](NOTATION.md) · [Starting points for Phase X](NEXT.md)
 
-> **原稿と検算コードの開き方**　[公開 ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) を `handoff/` に展開してください。本文中の資料のパスは `handoff/bedrock/` が起点です。たとえば `phase9/cone.md` は `handoff/bedrock/phase9/cone.md` にあります。 [展開と検算の手順](README.md#reproduce)
+> **Manuscripts and verification scripts.** Extract the [public ZIP](../zip/BEDROCK-PhaseIX.5-Handoff.zip) into `handoff/`. All archive paths below are relative to `handoff/bedrock/`. For example, `phase9/cone.md` is at `handoff/bedrock/phase9/cone.md`. See the [extraction and verification instructions](README.md#reproduce).
 
-**接続係数 $E=\mathscr R(1)=16\delta(F_M)-5\delta(F_J)$ の消滅は未解決。** 以下は既存の研究用原稿で反証された仮説と、指定範囲での非存在証明の索引である。新しい案を試す前に、どの仮定を変えるのかを確認する。検算コードで確認できる範囲は原稿の一部の式や不等式に限る。独立査読や証明全体の形式検証は完了していない。
+**Whether the connection coefficient $E=\mathscr R(1)=16\delta(F_M)-5\delta(F_J)$ vanishes remains open.** This index lists the hypotheses refuted in the research manuscripts and the nonexistence results proved under specific assumptions. Before trying a new approach, identify which assumptions it changes. The scripts check selected equations and inequalities. Independent review and formal verification of the full proofs remain incomplete.
 
-| 比較する対象 | 参照箇所 | 判定を分ける条件 |
+| Objects of comparison | Sections | Key assumptions |
 |---|---|---|
-| 実区間・閉路上の核 | [§1–2 比例と反転](#kernels) | どの代表、測度、向き、枝を保つか |
-| $x$ または $z=1-x/\lambda$ の関数 | [§3–4 原始関数と写像](#systems) | どの関数体・微分系で、すべての枝に通用する式を求めるか |
-| 補助変数 $q$ の係数列 | [§5–7 錐・望遠鏡和・定数解](#sequences) | どの補助列と係数を使い、初期値・終端条件のどちらを選ぶか |
-| $q=1$ での解析接続 | [§8 全枝の通常点化](#branches) | 通常点にしたいのは全解か、原点からの実枝か |
+| Kernels on a real interval or a closed path | [§§1–2. Proportionality and inversion](#kernels) | Which representatives, measures, orientations, and branches must be preserved? |
+| Functions of $x$ or $z=1-x/\lambda$ | [§§3–4. Primitives and maps](#systems) | In which function field or differential system must a formula work on all branches? |
+| Coefficient sequences in the auxiliary variable $q$ | [§§5–7. Cones, telescoping, and constant solutions](#sequences) | Which auxiliary sequences and coefficients are allowed? Do we impose the initial or the terminal condition? |
+| Analytic continuation at $q=1$ | [§8. An ordinary point for all branches](#branches) | Must the point be ordinary for every solution, or is regularity of the real branch from the origin sufficient? |
 
 <a id="kernels"></a>
 
-## 1　共通区間での点ごとの比例
+## 1. Pointwise proportionality on the common interval
 
-**排除された範囲。** 第六次のアフィン座標 $z$ と $d\nu=dz/(\pi\sqrt{z(1-z)})$ では、 $\mathcal M=\int B_M\,d\nu$、 $L'(f_{14},0)=\int B_L\,d\nu$。 $B_L$ は両端で有界だが、 $B_M=-(B(1)/\pi)\log z+O(1)$、 $B(1)>0$。どの定数 $c$ についても $B_M=cB_L$ は成立せず、端点まで正則で導関数が消えない再パラメータ化でもこの対数は残る。
+**Ruled out.** In the affine coordinate $z$ of Phase VI, with $d\nu=dz/(\pi\sqrt{z(1-z)})$, we have $\mathcal M=\int B_M\,d\nu$ and $L'(f_{14},0)=\int B_L\,d\nu$. The kernel $B_L$ is bounded at both endpoints, whereas $B_M=-(B(1)/\pi)\log z+O(1)$ with $B(1)>0$. Hence $B_M=cB_L$ fails for every constant $c$. The logarithm persists under any reparametrization that is analytic up to the endpoints and has nonvanishing derivative there.
 
-第七次で全微分を除いた代表では $\mathcal M=\int H_M\,d\nu$、 $\mathcal J=2\int J_{\ast}\,d\nu$。今度は $H_M'<0<J_{\ast}'$ で、 $H_M-\tfrac58J_{\ast}$ は一度だけ符号を変える。両方の引数を $az$ にした補助族の差 $D_c(a)=\mathcal M(a)-c\mathcal J(a)$ も $c\ge0$ で $D_c'(a)<0$。この族の差を微分して定数にする案も使えない。
+After removing exact differentials in Phase VII, the representatives give $\mathcal M=\int H_M\,d\nu$ and $\mathcal J=2\int J_{\ast}\,d\nu$. Now $H_M'<0<J_{\ast}'$, and $H_M-\tfrac58J_{\ast}$ changes sign exactly once. In the auxiliary family with both arguments replaced by $az$, the difference $D_c(a)=\mathcal M(a)-c\mathcal J(a)$ satisfies $D_c'(a)<0$ for $c\ge0$. Differentiating this family therefore cannot establish that the difference is constant.
 
-**残る範囲。** 正負の面積が等しい可能性、別の全微分の追加、異なる枝を組み合わせた定積分の比較。最初の対数の反証を、滑らかな代表にそのまま適用してはいけない。
+**Still open.** The positive and negative areas may cancel. Other possibilities include adding a different exact differential or comparing definite integrals that combine several branches. The argument based on the original logarithm does not carry over directly to smooth representatives.
 
-根拠は VI・共通測度 §§2–4（`phase6/weight_projection.md`）、VII・正則化 §§1–4（`phase7/regular.md`）。正則化の検算（`phase7/checks/regular.py`）と Claude の VI 監査 §2（`phase7_claude/phase6_audit.md`）を参照。監査では同時密度の導出までは再検証していない。
+See Phase VI on the common measure (`phase6/weight_projection.md`, §§2–4) and Phase VII on regularization (`phase7/regular.md`, §§1–4). Also see the regularization check (`phase7/checks/regular.py`) and Claude's Phase VI audit (`phase7_claude/phase6_audit.md`, §2). The audit did not recheck the derivation of the joint density.
 
-## 2　単純な反転対称性
+## 2. Simple inversion symmetries
 
-| 排除された操作 | 障害 | 残る範囲 |
+| Operation ruled out | Obstruction | What remains open |
 |---|---|---|
-| 正の実軸で $s\mapsto64/s$ と $v\mapsto1/(8v)$ を合わせ、端点と反転を保つ実解析的微分同相で折り返し後の測度を比例させる | $h(64/s)=h(s)-\log(s/8)$。物理側だけに内部の $s=4$ の右側平方根項が残る。保型側の内部は実解析的 | 区間別の変換、部分積分、他の周期を用いる関係 |
-| 境界の $W_2,W_7$ で差分形式 $\Delta_c$ を打ち消す | 微分と向きを含めると $\tfrac14(1+W_2^{\ast})(1-W_7^{\ast})\Delta_c=\Delta_c$ | 他の対称操作、射影後に残る積分の比較 |
-| 三辺平均の代表 $\Psi(p)$ を $y=p+37+32\sqrt2$、 $y_\pm=y(p_\pm)$ で折り返す | 全測度を保つ唯一の減少全単射 $y\mapsto y_-y_+/y$ には $\Psi(p_-)+\Psi(p_+)<0$、アークサイン部分を保つ $p\mapsto p_-+p_+-p$ には $\Psi(p_-)/\sqrt{y_-}+\Psi(p_+)/\sqrt{y_+}>0$。どちらも相殺の必要条件に反する | 別の代表、経路や測度の変更、全積分での相殺 |
-| 種数 5 の指定被覆で単純なトレースから倍率を出す | $p_{14}$ からの引き戻しは両辺とも二枝の和で 2 倍、相対倍率は 1。 $p_6$ 側の経路像で一価な可積分 1 形式は、各持ち上げで往復が相殺する | 迂回による枝の変更、異なる経路の接続項や基点補正 |
+| Combine $s\mapsto64/s$ and $v\mapsto1/(8v)$ on the positive real axis and make the folded measures proportional by a real-analytic diffeomorphism preserving the endpoints and intertwining the inversions. | $h(64/s)=h(s)-\log(s/8)$. On the physics side, a one-sided square-root term survives to the right of the interior point $s=4$. The modular side is real analytic throughout the interior. | Piecewise changes of variable, integration by parts, or relations involving other periods. |
+| Use $W_2,W_7$ on the boundary to cancel the difference form $\Delta_c$. | Accounting for the differential and orientation gives $\tfrac14(1+W_2^{\ast})(1-W_7^{\ast})\Delta_c=\Delta_c$. | Other symmetries or a comparison of the integrals remaining after projection. |
+| Fold the representative $\Psi(p)$ averaged over the three sides, writing $y=p+37+32\sqrt2$ and $y_\pm=y(p_\pm)$. | For the unique decreasing bijection $y\mapsto y_-y_+/y$ preserving the full measure, $\Psi(p_-)+\Psi(p_+)<0$. For the reflection $p\mapsto p_-+p_+-p$ preserving the arcsine factor, $\Psi(p_-)/\sqrt{y_-}+\Psi(p_+)/\sqrt{y_+}>0$. Both violate a necessary condition for cancellation. | A different representative, a change of path or measure, or cancellation in the integral as a whole. |
+| Obtain the proportionality factor by a simple trace on the specified genus-5 cover. | Summing the two branches of the pullback along $p_{14}$ doubles both sides, giving a relative factor of 1. For any integrable 1-form single-valued on the path image under $p_6$, the outward and return contributions cancel on each lift. | Changing branches by a detour, connection terms between different paths, or base point corrections. |
 
-根拠と検算は VI・反転 §§1,3–4（`phase6/involution.md`）と変数変換（`phase6/checks/check_involution.py`）、VII・向き付き射影 §1（`phase7/projection.md`）、三辺平均（`phase7/trace.md`）、端点の反証（`phase7/reflection.md`）と整数区間（`phase7/checks/reflection.py`）、被覆 §4（`phase7/cover.md`）と有理式（`phase7/checks/symmetry.py`）。これらの制限は V・端点の周期比を導いた反転（`phase5/involution/periods.md`）とは両立する。
+The manuscripts and checks are as follows.
+
+- Phase VI inversion (`phase6/involution.md`, §§1, 3–4) and change of variables (`phase6/checks/check_involution.py`).
+- Phase VII oriented projection (`phase7/projection.md`, §1) and average over three sides (`phase7/trace.md`).
+- Endpoint obstruction (`phase7/reflection.md`) and integer interval check (`phase7/checks/reflection.py`).
+- The cover (`phase7/cover.md`, §4) and rational identities (`phase7/checks/symmetry.py`).
+
+These restrictions are compatible with the inversion used to derive the endpoint period ratio in Phase V (`phase5/involution/periods.md`).
 
 <a id="systems"></a>
 
-## 3　指定された関数体での原始関数
+## 3. Primitives in specified function fields
 
-$\lambda=4\sqrt2-5$、 $z=1-x/\lambda$ とし、VIII・拡大 §§1–4（`phase8/extension.md`）の微分を使う。
+Set $\lambda=4\sqrt2-5$ and $z=1-x/\lambda$. Use the differentials from the Phase VIII manuscript on extensions (`phase8/extension.md`, §§1–4).
 
 $$
 \omega_M=H_M(z)\frac{dx}{\sqrt{x(\lambda-x)}},\qquad
 \omega_J=t(x)K(2-x)\frac{dx}{\sqrt D}.
 $$
 
-**排除された範囲。** 定数 $A\ne0,B$ に対し、 $A\omega_M+B\omega_J$ の原始関数を次の生成元から有限回の四則演算と代数拡大で作ることはできない。次数上限はない。
+**Ruled out.** For constants $A\ne0,B$, no primitive of $A\omega_M+B\omega_J$ can be constructed from the following generators by finitely many arithmetic operations and algebraic extensions, even with no bound on the degrees.
 
-- 代数関数、その対数、 $\eta=2\arccos\sqrt z$。
-- 指定 Heun 方程式の全解と導関数、二つの対称二乗解を任意にして $dH=(p_1Y_1+p_2Y_2)dz$ から得る $H$ 全体。
-- レベル 14 の指定 Picard–Fuchs 解、外部経路の二対数、それらの導関数、 $\omega_J$ の原始関数。
-- 解析接続が可能で、 $z=1$ または $8$ の少なくとも片方の小周回が**全枝で**恒等となる関数。これに該当する各側の反復積分も含む。
+- Algebraic functions, their logarithms, and $\eta=2\arccos\sqrt z$.
+- All solutions of the specified Heun equation and their derivatives, together with all functions $H$ obtained from $dH=(p_1Y_1+p_2Y_2)dz$ for arbitrary solutions $Y_1,Y_2$ of the symmetric square equation.
+- The specified level-14 Picard–Fuchs solutions, the two logarithms along the exterior path, their derivatives, and a primitive of $\omega_J$.
+- Functions admitting analytic continuation for which a small loop around at least one of $z=1$ and $z=8$ acts trivially **on every branch**. This includes iterated integrals from either side that satisfy this condition.
 
-原稿は $z=1,8$ の交換子と、追加した代数関数の対数まで固定する被覆上の交換子を使い、物理側の原始関数に非零定数が加わることを示す。随伴の境界形式（`phase8/adjoint.md`）によって、同じ体で $\mathcal A P=16F_M-5F_J$ を解く案にも適用される。
+The manuscript uses a commutator of loops around $z=1,8$ and a commutator on a cover that fixes even the logarithms of the added algebraic functions. It shows that the primitive on the physics side acquires a nonzero additive constant. The adjoint boundary form (`phase8/adjoint.md`) extends this obstruction to solving $\mathcal A P=16F_M-5F_J$ in the same field.
 
-**残る範囲。** 元の両端は $z=1,0$。必要なのはこの二反射の積 §6（`phase8/extension.md`）が与える $(2\pi\mathcal M,\pi\mathcal J)$ を $(8,-5)$ が消すことだけである。特定の経路の定積分、両方の分岐 $1,8$ を同時に使い上記の体に入らない新しい反復積分、区間上で解析接続して作る原始関数は未排除。VII の一価な全微分と残差の分解（`phase7/connection.md`）とも矛盾しない。
+**Still open.** The original endpoints are $z=1,0$. It suffices to show that $(8,-5)$ annihilates the vector $(2\pi\mathcal M,\pi\mathcal J)$ obtained from the product of the two corresponding reflections (`phase8/extension.md`, §6). The argument leaves open the evaluation of definite integrals along specific paths, new iterated integrals outside the field that use both branch points $1,8$, and primitives constructed by analytic continuation along an interval. It is also consistent with the Phase VII decomposition into a single-valued exact differential and a remainder (`phase7/connection.md`).
 
-**別の仮定での制限。** 次の二件では生成元が異なる。
+**Restrictions under other assumptions.** Two further results use different generators.
 
-- 保型側単独 §§1,4–5（`phase8/geometry/modular_obstruction.md`）では $\overline{\mathbb C(x)}(\tau,g,g',\ell_w,\ell_u)$ とその代数拡大で $tK/\sqrt D$ の原始関数がない。上の混合定理はその原始関数を初めから許す。他の微分系を加えるには同稿 §5 の可換性・固定体の仮定が要る。
-- 反転円の有限個の保型変換 §§1,5（`phase8/domb/monodromy.md`）では、上半平面で一価な有理型関数と有限個の角度関数 $W(\gamma z)$（ $\gamma\in{\rm PGL}_2^+(\mathbb Q)$）からの代数拡大を指定。異なる左剰余類ごとにまとめた同稿 (1) の引き戻し和で、係数多項式の次数が 2 以下なら、全微分と一価有理型 1 形式の和になるのは係数がすべて零のときだけ。ここでの $z$ は上半平面の変数。新たな多価積分・定積分の変形には及ばない。
+- On the modular side alone (`phase8/geometry/modular_obstruction.md`, §§1, 4–5), $tK/\sqrt D$ has no primitive in $\overline{\mathbb C(x)}(\tau,g,g',\ell_w,\ell_u)$ or any algebraic extension of that field. The mixed theorem above allows such a primitive from the outset. Adding other differential systems requires the commutativity and fixed-field hypotheses of §5 of that manuscript.
+- For finitely many modular transforms of the inversion circle (`phase8/domb/monodromy.md`, §§1, 5), the field is an algebraic extension of the field generated by single-valued meromorphic functions on the upper half-plane and finitely many angle functions $W(\gamma z)$ with $\gamma\in{\rm PGL}_2^+(\mathbb Q)$. Group the pullbacks in equation (1) of that manuscript by distinct cosets $G\gamma_i$. If the coefficient polynomials have degree at most 2, the sum can be an exact differential plus a single-valued meromorphic 1-form only when all coefficients vanish. Here $z$ is the upper half-plane variable. The result leaves open new multivalued integrals and deformations of definite integrals.
 
-物理枝の下界（`phase8/domb/reflection.md`） · 物理側の補助検算（`phase8/domb/check.py`） · 保型側の記号検算（`phase8/geometry/check.py`）
+See the lower bound on the physical branch (`phase8/domb/reflection.md`), auxiliary checks on the physics side (`phase8/domb/check.py`), and symbolic checks on the modular side (`phase8/geometry/check.py`).
 
-## 4　指定微分系の接続写像
+## 4. Maps between the specified differential systems
 
-**排除された範囲。** VIII・第一階系 §§1–4（`phase8/system.md`）の物理側 7 成分 $M$ と保型側 9 成分 $J$ の間で、 $R'=B_JR-RB_M$ を満たす代数関数行列は零。逆方向も同じで、 $\mathbb C(x)$ の任意の有限代数拡大を許す。平方根を一価にした被覆でも組成因子はそれぞれ $(\mathbf1,U,U)$ と $(V_t,V_t,V_t)$ で、二つの対称二乗表現は異なる直積因子に属する。非零の共通部分商もない。
+**Ruled out.** For the seven-component physical system $M$ and nine-component modular system $J$ of Phase VIII (`phase8/system.md`, §§1–4), the only matrix of algebraic functions satisfying $R'=B_JR-RB_M$ is zero. The reverse direction gives the same result over any finite algebraic extension of $\mathbb C(x)$. Even on a cover where the square roots are single-valued, the composition factors are $(\mathbf1,U,U)$ and $(V_t,V_t,V_t)$, respectively. The two symmetric square representations belong to distinct factors of a direct product. The systems have no nonzero common subquotient.
 
-原始関数を各側に加えた 8 成分と 10 成分では**定数の共通因子がある**。共通部分商は高々一次元の定数で、加法モノドロミーにより全体系間の写像はなお両向きに零。拡大前の「共通因子なし」をここに適用しない。
+Adjoining a primitive on each side yields systems of dimensions 8 and 10 that **share a constant factor**. Any common subquotient is constant and at most one-dimensional. Additive monodromy still forces maps between the full systems to vanish in both directions. The statement about the absence of common factors applies only before adjoining the primitives.
 
-**残る範囲。** 個々の接続係数・周期の数値間の等式、別の局所系や相対サイクルを介する比較。有限体の出力検査 §5（`phase8/system.md`）と記号検算（`phase8/checks/verify.py`）は全次数の写像非存在の証明を代替しない。密度 16 階・原始関数 17 階の最小性 §5（`phase8/extension.md`）はこの変数の両成分を含む場合の結果である。
+**Still open.** Individual connection coefficients or period values may agree. Other local systems or relative cycles may allow a comparison. The finite-field output test (`phase8/system.md`, §5) and symbolic checks (`phase8/checks/verify.py`) cannot replace the proof of nonexistence for maps of arbitrary degree. The minimal orders of 16 for the density and 17 for a primitive (`phase8/extension.md`, §5) apply when both components occur in this variable.
 
 <a id="sequences"></a>
 
-## 5　指定クラスの順方向多面体不変錐
+## 5. Forward-invariant polyhedral cones in the specified class
 
-以下は VIII の補助級数（`phase8/algebraic.md`）と IX の連立漸化式（`phase9/holonomic.md`）を使う。 $G=\mathscr R/(1-q)$、 $r_n=[q^n]\mathscr R$、 $a_n=-r_n$、 $s_n=[q^n]G$、 $s_{-1}=0$。
+The following sections use the auxiliary series of Phase VIII (`phase8/algebraic.md`) and the coupled recurrences of Phase IX (`phase9/holonomic.md`). Set $G=\mathscr R/(1-q)$, $r_n=[q^n]\mathscr R$, $a_n=-r_n$, $s_n=[q^n]G$, and $s_{-1}=0$.
 
-**§5–6 共通の補助列 $y_n$。** 部分和を加える前の連立系の成分、元の因子、 $r_n$ とその有限シフトを出発点にする。有限個の母関数の和・積・微分・Laurent 多項式倍を許す。**積は係数の畳み込み**である。この後に限り定数列を加え、係数列を $n$ の有理関数で線形結合してよい。定数列の母関数 $1/(1-q)$ を任意の因子に掛ける操作は含めない。
+**Auxiliary sequences $y_n$ for §§5–6.** Start with the components of the coupled system before adjoining the partial sums, the original factors, $r_n$, and their finite shifts. Allow finite sums, products, differentiation, and multiplication by Laurent polynomials at the level of generating functions. **Products correspond to convolution of coefficients.** Only after these operations may one adjoin constant sequences and take linear combinations of the coefficient sequences with rational functions of $n$ as coefficients. The class excludes multiplying an arbitrary factor by the generating function $1/(1-q)$ of the constant sequence.
 
-**排除された範囲。** IX・錐 §3（`phase9/cone.md`）では、十分大きい各 $n$ で実際の $(s_n,y_n)$ を含み、順方向不変で、領域の全点で $0\le s_n\le5a_n$ を保証する領域を扱う。 $n$ の有理関数を係数とする固定有限個の線形等式・不等式では作れない。有限和集合、固定した法の剰余類別の式、等号になる面が毎回替わる場合も含む。
+**Ruled out.** The Phase IX cone argument (`phase9/cone.md`, §3) concerns regions that contain the actual point $(s_n,y_n)$ for each sufficiently large $n$, are forward invariant, and guarantee $0\le s_n\le5a_n$ at every point of the region. No fixed finite set of linear equalities and inequalities with coefficients rational in $n$ defines such regions. The result also covers finite unions, separate formulas for residue classes modulo a fixed integer, and changes of the active face at every step.
 
-実際の $y_n$ に固定して $s_n$ を定数だけずらすと、そのずれは保存される一方で $5a_n\to0$。許容点が一つに限られ、有限個の面のいずれかが等差数列上で等号を与え、§6 と矛盾する。
+With $y_n$ fixed at its actual value, a constant shift of $s_n$ persists under the recurrence, while $5a_n\to0$. Thus only one point is admissible for this $y_n$. One of the finitely many faces must give equality along an arithmetic progression, contradicting §6.
 
-**残る範囲。** 別の補助列、非線形条件など。実際同稿 §2（`phase9/cone.md`）の $z_n=(s_n-E)/a_n$ には $z_n=(a_{n+1}/a_n)(1+z_{n+1})$ による逆方向の不変区間 $[5/2,4]$ が $n\ge6$ である。これは未知の $E$ を引いた尾の評価である。係数比の検算（`phase9/checks/ratios.py`）
+**Still open.** Other auxiliary sequences or nonlinear conditions may work. In fact, §2 of the same manuscript (`phase9/cone.md`) gives a backward-invariant interval $[5/2,4]$ for $z_n=(s_n-E)/a_n$ under $z_n=(a_{n+1}/a_n)(1+z_{n+1})$ for $n\ge6$. This bounds the tail after subtracting the unknown $E$. See the coefficient ratio check (`phase9/checks/ratios.py`).
 
-## 6　有理関数係数の線形望遠鏡証明書
+## 6. Linear telescoping certificates with rational function coefficients
 
-**排除された範囲。** IX・証明書 §§2–3（`phase9/certificate.md`）は、任意の固定した $h\ge1$ と $b\bmod h$ に対し、 $\ell$ 成分の補助列 $y_n$ を用いて、十分大きいすべての $n\equiv b\bmod h$ で
+**Ruled out.** The Phase IX certificate theorem (`phase9/certificate.md`, §§2–3) applies to any fixed $h\ge1$ and residue class $b\bmod h$. For an auxiliary sequence $y_n$ with $\ell$ components as in §5, it rules out an identity of the following form for all sufficiently large $n\equiv b\bmod h$.
 
 $$
 p(n)s_n=u(n)y_n,\qquad 0\ne p\in\mathbb C(n),\quad u\in\mathbb C(n)^{1\times\ell}
 $$
 
-となることを排除する。 $q=4$ の周回で $P_2(1)$ は $\pi^2$ から $25\pi^2$ に移る。このため周回差 (1)（`phase9/singularity.md`）は
+A loop around $q=4$ changes $P_2(1)$ from $\pi^2$ to $25\pi^2$. The monodromy difference (`phase9/singularity.md`, equation (1)) therefore satisfies
 
 $$
 \lim_{q\uparrow1}(1-q)(\gamma_4-1)G
@@ -103,54 +110,54 @@ $$
 M_*(1)=\mathcal M-6\log7<0 .
 $$
 
-一方、分母を払って比較する補助母関数側の周回差は $1$ で正則。ほかの回転点 $4\zeta$（ $\zeta^h=1,\ \zeta\ne1$）は通常点なので剰余類に制限しても極が残る。§3 の $z$ の交換子からは独立した議論である。
+After clearing denominators, the corresponding monodromy difference on the auxiliary generating function side is holomorphic at $1$. The other rotated points $4\zeta$ with $\zeta^h=1,\ \zeta\ne1$ are ordinary points, so the pole survives restriction to a residue class. This argument is independent of the commutator in the variable $z$ in §3.
 
-従って $r_n=T_n-T_{n+1}$ に対する $T_n=u(n)y_n$ は境界条件を一方だけ課しても作れず、 $T_n=R(n)r_n$ や指定系の有理な随伴解も含まれる。 $v(n)s_n$ を追加すれば $v\equiv-1$ が必要で、 $T_n=T_0-s_{n-1}$ が残る。
+Consequently, there is no $T_n=u(n)y_n$ satisfying $r_n=T_n-T_{n+1}$ even if only one boundary condition is imposed. The excluded cases include $T_n=R(n)r_n$ and rational solutions of the adjoint of the specified system. Allowing an additional term $v(n)s_n$ forces $v\equiv-1$, leaving $T_n=T_0-s_{n-1}$.
 
-**残る範囲。** 一般の項別積、新たな多重和から得る別の補助列には一律には適用できない。ただし周回差の正則性と回転点の通常性がともに保たれるかを先に点検する。四歩積分内部の消去（`phase9/domb/telescoper.md`）は実現済み。 $T_0=0$ なら $T_\infty=-E$、 $T_\infty=0$ なら $T_0=E$ で、両条件の同時成立（`phase9/certificate.md`）は目標そのものである。連立系の検算（`phase9/checks/system.py`）
+**Still open.** The theorem does not automatically cover general termwise products or auxiliary sequences from new multiple sums. First check whether the monodromy difference remains holomorphic and the rotated points remain ordinary. Elimination within the four-step integral has already been achieved (`phase9/domb/telescoper.md`). If $T_0=0$, then $T_\infty=-E$. If $T_\infty=0$, then $T_0=E$. Satisfying both conditions simultaneously (`phase9/certificate.md`) is equivalent to the original goal. See the check of the coupled system (`phase9/checks/system.py`).
 
-## 7　最小漸化式で定数解を除く方法
+## 7. Eliminating the constant solution by minimizing the recurrence
 
-**排除された範囲。** $C_0=4\sqrt2c_m$ とする。 $\gamma_j$ は $0<q_{\ast}<1$ を基点に、指定の往復路で $q=j$ を反時計回りに小周回する作用で、積は右から作用する。IX・特異点 §§1–2（`phase9/singularity.md`）によれば
+**Ruled out.** Set $C_0=4\sqrt2c_m$. With base point $0<q_{\ast}<1$, let $\gamma_j$ denote continuation along the prescribed path to a small counterclockwise loop around $q=j$ and back along the reverse path. Products act from right to left. The Phase IX singularity manuscript (`phase9/singularity.md`, §§1–2) gives
 
 $$
 (\gamma_2-1)(1+\gamma_0)(\gamma_4-1)G
 =\frac{1728C_0\pi^3 i}{1-q}.
 $$
 
-$LG$ が有理関数となる有理係数線形微分作用素 $L$ は $(1-q)\partial_q-1$ を右因子に持つ。実際の $s_n$ が十分先で満たすどの斉次多項式係数漸化式 $\sum_j p_j(n)s_{n+j}=0$ でも $\sum_j p_j(n)\equiv0$。最小化後も定数列は解である。周回差の記号検算（`phase9/checks/obstruction.py`）
+Every linear differential operator $L$ with rational function coefficients for which $LG$ is rational has $(1-q)\partial_q-1$ as a right factor. Every homogeneous recurrence with polynomial coefficients $\sum_j p_j(n)s_{n+j}=0$ satisfied by the actual $s_n$ for all sufficiently large $n$ has $\sum_j p_j(n)\equiv0$. The constant sequence remains a solution even after minimization. See the symbolic check of the monodromy differences (`phase9/checks/obstruction.py`).
 
-**残る範囲。** 選んだ解の定数成分が零である可能性。 $r_n$ を固定した一次非同次問題では、 $s_{-1}=\eta$ に対する定数成分は $\eta+E$。劣勢解を選ぶ条件 $\eta=-E$ と実際の $\eta=0$ が一致するかは未決定。IX・劣勢解 B2–B3（`phase9/minimal.md`）
+**Still open.** The constant component of the selected solution could vanish. In the first-order inhomogeneous problem with $r_n$ fixed, the initial condition $s_{-1}=\eta$ gives the constant component $\eta+E$. Whether the condition $\eta=-E$ selecting the recessive solution agrees with the actual value $\eta=0$ remains undecided. See Phase IX on recessive solutions (`phase9/minimal.md`, B2–B3).
 
 <a id="branches"></a>
 
-## 8　全枝を同時に $q=1$ の通常点へ戻す方法
+## 8. Making $q=1$ an ordinary point for all branches at once
 
-**排除された範囲。** $G$ を正則な出力に持つ有理係数線形系を $q=1$ で通常にする案は §7 の極に反する。有限代数被覆でも、 $\gamma=\gamma_{5/4}$ の適当な正冪で係数の枝を戻すと
+**Ruled out.** The pole in §7 precludes a linear system with rational function coefficients, an ordinary point at $q=1$, and $G$ as a holomorphic output. Even on a finite algebraic cover, taking a suitable positive power of $\gamma=\gamma_{5/4}$ to restore the branches of the coefficients gives
 
 $$
 (\gamma^k-1)^3G=\frac{60\pi i\,k^3 C_0 P_2(q)}{1-q},\qquad P_2(1)=\pi^2 .
 $$
 
-さらに IX・三重対数 §§3–5（`phase9/geometry/monodromy.md`）で $h=5/(4q)-1$ の下半平面を通る指定帰路を取り、 $j\ne0$ 周した枝には
+Furthermore, the Phase IX analysis of the cubic logarithm (`phase9/geometry/monodromy.md`, §§3–5) prescribes a return path through the lower half-plane of $h=5/(4q)-1$. On a branch obtained after $j\ne0$ turns, it gives
 
 $$
 \gamma^jG=\frac{A_j(q)}{1-q}+B_j(q)\log(1-q),\qquad
 \Re A_j(1)>0,\quad B_j(1)\ne0
 $$
 
-が成立する。 $A_j,B_j$ は $1$ で正則。この対数は有限被覆でも残り、有理型出力を許した通常点の系からも $G$ や $\mathscr R$ の全枝は復元できない。局所代数の検算（`phase9/geometry/check.py`）
+with $A_j,B_j$ holomorphic at $1$. The logarithm survives every finite cover. Even allowing meromorphic outputs, a system with an ordinary point there cannot recover all branches of $G$ or $\mathscr R$. See the local algebra check (`phase9/geometry/check.py`).
 
-**残る範囲。** $j=0$ はこの結論の対象外。原点から $0<q<1$ を進む実枝の $\mathscr R$ は $1$ で正則で、 $G=E/(1-q)-\mathscr R'(1)+O(q-1)$。この枝の通常の留数は $-E$ であり、その消滅こそ未解決問題である。実枝と全体系の区別（`phase9/singularity.md`）
+**Still open.** The case $j=0$ lies outside the scope of this result. On the real branch from the origin through $0<q<1$, the function $\mathscr R$ is holomorphic at $1$ and $G=E/(1-q)-\mathscr R'(1)+O(q-1)$. The usual residue on this branch is $-E$. Its vanishing is precisely the open problem. See the distinction between the real branch and the full system (`phase9/singularity.md`).
 
-## 関連する制限と未成立の推論
+## Related restrictions and gaps in the argument
 
-| 既存の結果 | 残る課題 |
+| Existing result | Remaining question |
 |---|---|
-| V・レベル 6 §3（`phase5/modular/level6.md`）の $e^D$ は上半平面内の単純分岐のため、有限指数部分群への変更だけでは保型単数にならない。VII・反転円 §5（`phase7/domb/arc.md`）の非 CM 端点も単一の正の行列式を持つ有理一次分数変換で指定の CM 端点へ送れない | 複数の経路の接続や、分岐を含む別の対応 |
-| VI・変形 §3（`phase6/deformation.md`）の $Q$ 境界族は $j'(8)\ne0$。 $M=1$ の近傍全体を固定した $X_0(14)$ と同型・同種にはできない | 動く局所系、等質量点だけでの比較 |
-| VIII・算術側の第五成分 §3（`phase8_claude/fifth_component.md`）では、互換が底の類を固定する場合は符号射影が消える。平坦性の議論は一般の $t$ で既約な符号成分への局所系の射を前提とする。底が Hecke 型の対応 §2（`phase8_claude/bridge.md`）の制限は原稿判定 C で、指定の引き戻しに限る | 特殊な直線上のサイクル、他の対応。一般の対応の非存在は示されていない |
-| VIII・ $m(Q)$ の別問題 §2（`phase8_claude/mQ_conditions.md`）では導手 15 の分解と保型単数をそのまま使う段階で止まる。非カスプ点の CM 同定は同稿では数値的 | 他の記号関係や代表。 $m(Q)=-8L'(g,-1)$ は主目標の前提にしない |
-| VIII・初期定数 (4)（`phase8/constants.md`）は同次接続だけで決まらない。IX・射影 §§5–6（`phase9/domb/fricke.md`）は指定の三次元空間で両行列式を分離する | 両者の和が零になる独立な理由。整数区間（`phase9/modular/enclosure.md`）と $5\le n\le10000$ の符号保証だけでは無限範囲に延ばせない |
+| In Phase V at level 6 (`phase5/modular/level6.md`, §3), simple branching in the upper half-plane prevents $e^D$ from becoming a modular unit merely by passing to a finite-index subgroup. In Phase VII on the inversion circle (`phase7/domb/arc.md`, §5), no single rational linear fractional transformation of positive determinant sends the non-CM endpoint to the specified CM endpoint. | Can one join several paths or use a different correspondence that allows branching? |
+| For the Phase VI family of deformations of the $Q$ boundary (`phase6/deformation.md`, §3), $j'(8)\ne0$. The fibers cannot all be isomorphic or isogenous to the fixed $X_0(14)$ throughout a neighborhood of $M=1$. | Can one use a varying local system or compare the fibers only at the equal-mass point? |
+| In the Phase VIII arithmetic study of the fifth component (`phase8_claude/fifth_component.md`, §3), the sign projection vanishes if a transposition fixes the class on the base. The flatness argument assumes a morphism of local systems into the sign component, which is irreducible for generic $t$. The restriction on correspondences of Hecke type on the base (`phase8_claude/bridge.md`, §2) has manuscript rating C and applies only to the specified pullback. | Cycles over a special line and other correspondences remain possible. No general nonexistence result for correspondences has been established. |
+| The separate Phase VIII problem for $m(Q)$ (`phase8_claude/mQ_conditions.md`, §2) stalls at the direct application of the conductor-15 decomposition and modular units. The manuscript gives only numerical evidence that the noncuspidal points are CM points. | Other symbol relations or representatives may help. The main problem does not assume $m(Q)=-8L'(g,-1)$. |
+| The initial constant in Phase VIII (`phase8/constants.md`, equation (4)) is undetermined by the homogeneous connection alone. The Phase IX projection (`phase9/domb/fricke.md`, §§5–6) separates the two determinants on the specified three-dimensional space. | Why should their sum vanish? The integer interval calculation (`phase9/modular/enclosure.md`) and the sign guarantee for $5\le n\le10000$ alone cannot establish the result for the infinite range. |
 
-次の探索は [NEXT.md](NEXT.md) から始める。範囲外であることは、その方法が成功する根拠にはならない。
+See [NEXT.md](NEXT.md) for the next steps. Falling outside the scope of a nonexistence theorem provides no evidence that an approach will succeed.

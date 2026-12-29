@@ -1,6 +1,6 @@
 # Project BEDROCK 🍌⛏️🐾
 
-English · [日本語](README.ja.md) · Phase IX.5 · 14 December 2026
+English · [日本語](README.ja.md) · Phase IX.5 · Research snapshot of 14 December 2026
 
 A calculation from particle physics and a calculation from number theory both give $8.66669639763812\ldots$. Do they agree exactly? Project BEDROCK investigates this question using a Feynman integral, a modular form, and a set of reproducible numerical checks.
 
@@ -14,7 +14,7 @@ $$
 
 ## Reproduce the checks
 
-From a fresh checkout, run these commands in the repository root with Python 3.13. They use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
+Download the [v1.0.0 source ZIP](https://github.com/Riku-Tono/project-bedrock/archive/refs/tags/v1.0.0.zip) and extract it, or clone the repository. From the directory containing `README.md` and `zip/`, run these commands with Python 3.13. These checks use only the standard library. Leave `PYTHONOPTIMIZE` unset so that assertions run.
 
 ~~~sh
 python -m zipfile -e zip/BEDROCK-PhaseIX.5-Handoff.zip handoff
@@ -25,7 +25,7 @@ python -B handoff/bedrock/phase9/checks/ratios.py
 - **`enclosure.py`** should print `R(1) outward enclosure [-4550, 4551] * 10^(-1045)`. This interval contains zero, so the calculation cannot decide the equality.
 - **`ratios.py`** checks indices 0 through 96. The expected failures are `[0, 1, 2, 3, 4]`. The [inequality under study](#what-remains-open) starts at index 5.
 
-The [Phase IX.5 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) holds the manuscripts, scripts, tables, and saved outputs. If you downloaded just that file, extract it into `handoff/` and run the last two commands from the folder containing `handoff/`. For the full test suites, see the [reproduction guide](md/README.md#reproduce).
+The [original Phase IX.5 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) holds the manuscripts, scripts, tables, and saved outputs. If you downloaded just that file, extract it into `handoff/` and run the last two commands from the folder containing `handoff/`. The [reproduction guide](md/README.md#reproduce) covers all 39 checks for Phases VI–IX and selected earlier calculations.
 
 ## Symbols
 
@@ -40,25 +40,29 @@ The [Phase IX.5 ZIP](zip/BEDROCK-PhaseIX.5-Handoff.zip) holds the manuscripts, s
 
 ## Where the two sides come from
 
-The physics calculation starts with the equal-mass, four-loop *banana* integral in two spacetime dimensions at $t=p^2/m_{\mathrm{mass}}^2=-7$. The two polynomials are
+The physics calculation starts with the equal-mass, four-loop *banana* integral in two spacetime dimensions at $t=p^2/m_{\mathrm{mass}}^2=-7$. We use the natural logarithm in the Mahler measure. The measure and the two polynomials are
 
 $$
 \begin{aligned}
+m(A)&=\int_{[0,1]^d}\log\lvert A(e^{2\pi i u_1},\ldots,e^{2\pi i u_d})\rvert\,d^du,\\
 P &= 7+\left(\sum_{j=1}^{5}x_j\right)\left(\sum_{j=1}^{5}x_j^{-1}\right),\\
-Q &= 9-(1+x+y)(1+x^{-1}+y^{-1})+z.
+Q &= 9-(1+x+y)(1+x^{-1}+y^{-1})+z\\
+  &=6-x-x^{-1}-y-y^{-1}-x/y-y/x+z.
 \end{aligned}
 $$
+
+Rotating all five variables by the same angle leaves $P$ unchanged, so we can fix $x_5=1$.
 
 **The Feynman integral.** The maximal cut gives periods of the homogeneous differential equation. The full integral also depends on the inhomogeneous term and the physical boundary conditions. [Phase V](md/STATUS.md#measures) uses these data to compute one real coordinate of the solution in a period basis,
 
 $$
-y_{\mathrm{banana}}(-7)=\frac{16}{\pi}\mathcal M.
+y_{\mathrm{banana}}(-7)=Y_{\rm CY}=\frac{16}{\pi}\mathcal M.
 $$
 
 **The modular form.** Averaging over $z$ in $m(Q)$ by Jensen's formula gives $\log\max(1,9-\lvert1+x+y\rvert^2)$. The expression changes at $\lvert1+x+y\rvert^2=8$. [Phase VI](md/STATUS.md#measures) identifies this boundary with an oriented cycle on the modular curve $X_0(14)$ and evaluates the modular period along it as
 
 $$
-\mathcal J=\frac{192}{5}L'(f_{14},0).
+\mathcal J=2J_w+J_u+\frac{96}{5}\log7=\frac{192}{5}L'(f_{14},0).
 $$
 
 Here $f_{14}$ is the normalized weight-4, level-14 newform `14.4.a.a`. The prime denotes differentiation with respect to $s$ in $L(f_{14},s)$.
@@ -86,7 +90,7 @@ $$
 
 ## Research notes
 
-The Japanese notes in `md/` are readable on GitHub. Paths to individual manuscripts and scripts in those notes are relative to `handoff/bedrock/` after extraction. The original README inside the ZIP lists conversation logs among the contents. Those logs are absent from the public archive.
+The guides below are available in English and [Japanese](README.ja.md#notes). The [English manuscript index](md/ARCHIVE.md) lists all 100 Markdown files in the original Japanese archive. Paths to manuscripts and scripts in the guides are relative to `handoff/bedrock/` after extraction. The original README inside the ZIP mentions conversation logs, which are absent from the public archive.
 
 | Question | Where to start |
 |---|---|
@@ -95,6 +99,22 @@ The Japanese notes in `md/` are readable on GitHub. Paths to individual manuscri
 | Which branches, signs, and normalizations are used? | [Notation](md/NOTATION.md) |
 | Which approaches have been ruled out, and under what assumptions? | [Obstructions](md/OBSTRUCTIONS.md) |
 | What is the starting point for Phase X? | [Open problem and proposed approaches](md/NEXT.md) |
+
+## How the conjecture developed
+
+| Phase | Main result or remaining question |
+|---|---|
+| [I · Sunrise](md/STATUS.md#periods) | At $u=17,18$ the project compared elliptic curves, isogenies, and period normalizations. The strongest algebraic independence claim depends on an external manuscript. See the corrections in §8 of the Phase II report. |
+| [II · Banana](md/STATUS.md#periods) | At $t=-7,33\pm8\sqrt{17}$, separating the pure periods from the full integral revealed a numerical relation between $y$ and a noncritical $L$-value. |
+| [III · The x coordinate](md/STATUS.md#coordinates) | Iterated Eisenstein integrals gave candidate formulas. The identification of $X_{\rm CY}$ was conditional at that stage. Equality with $H_{14}$ remains open. |
+| [IV · The y coordinate](md/STATUS.md#coordinates) | The project reviewed modular lemma M1. Identifying the physical coordinate still required the period ratio $-1/5$. The comparison with the modular value became a problem about Bessel integrals and Mahler measures. |
+| [V · Period ratios and measures](md/STATUS.md#measures) | Derivations of $-1/5$ and $-1/6$ fixed the physical coefficients $7,-5$. The factor 12 remained conjectural. |
+| [VI · A common cycle](md/STATUS.md#measures) | Fixing the orientation and one traversal gave the modular factor $192/5$. The two specified kernels are not pointwise proportional. |
+| [VII · Connection determinant](md/STATUS.md#connection) | After accounting for exact differentials and symmetries, one determinant condition remained at the midpoint. On the [arithmetic side](md/STATUS.md#arithmetic), rationality and a denominator bound remained open. |
+| [VIII · Algebraic coefficients](md/STATUS.md#connection) | The cofactor normalization led to $\mathscr R$ over $\mathbb Q(\sqrt2)$ without initial periods as inputs. The project identified [limits of the chosen function fields and differential systems](md/OBSTRUCTIONS.md#systems). |
+| [IX · Recessive solution](md/STATUS.md#phase9) | The partial sums split into a constant $E$ and a decaying tail. Monodromy isolates a constant solution but leaves its coefficient on the original branch undetermined. |
+
+In Phase III, A and B refer to $x$. From Phase IV onward they refer to $y$. The current conjecture B is $Y_{\rm CY}\overset{?}{=}14112L(f_{14},4)/\pi^5$. See the [research guide](md/README.md) for the derivation and gaps in the historical record.
 
 ## Research and verification
 
@@ -111,6 +131,6 @@ Readers can rerun the published code and compare the saved outputs. The public f
 
 ## Citation and license
 
-> Riku Tono (2026). *Project BEDROCK*, Phase IX.5. Research notes and verification code. [GitHub archive at revision `b0a87bb`](https://github.com/Riku-Tono/project-bedrock/blob/b0a87bbd7f000c53e79418aaba4d7c2c63d681cf/zip/BEDROCK-PhaseIX.5-Handoff.zip).
+> Riku Tono (2026). *Project BEDROCK — Mahler measures, modular periods and the four-loop banana integral (Phase IX.5).* [Version 1.0.0](https://github.com/Riku-Tono/project-bedrock/releases/tag/v1.0.0). Research notes and verification code.
 
-[MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono
+[Citation metadata](CITATION.cff) · [MIT License](LICENSE.txt) · Copyright © 2026 Riku Tono
